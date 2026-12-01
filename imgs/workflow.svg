@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1272" height="540" viewBox="0 0 1272 540" role="img" aria-labelledby="title desc">
+<title id="title">Skill A11y Audit: a rendered-page check after your site build</title>
+<desc id="desc">Build and serve, scan representative pages with axe-core and Puppeteer, then review findings with the pull request. Existing debt stays visible. Component tests, journeys and human evaluation remain separate.</desc>
+<rect width="1272" height="540" fill="#101828"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f8fafc">
+<text x="60" y="75" font-size="25" fill="#67e8f9">SKILL A11Y AUDIT</text>
+<text x="60" y="135" font-size="42" font-weight="700">A page-scan gate after your site build.</text>
+<text x="60" y="179" font-size="23" fill="#cbd5e1">Representative routes. Reviewed existing debt. Evidence for PR review.</text>
+<g stroke="#475569" fill="#1e293b" stroke-width="2">
+<rect x="60" y="227" width="326" height="145" rx="16"/>
+<rect x="472" y="227" width="326" height="145" rx="16"/>
+<rect x="884" y="227" width="326" height="145" rx="16"/>
+</g>
+<text x="86" y="274" font-size="27" font-weight="700">1. Build and serve</text>
+<text x="86" y="315" font-size="22" fill="#cbd5e1">Your site or approved preview</text>
+<text x="86" y="346" font-size="22" fill="#cbd5e1">Review the scan scope</text>
+<text x="498" y="274" font-size="27" font-weight="700">2. Scan pages</text>
+<text x="498" y="315" font-size="22" fill="#cbd5e1">axe-core + Puppeteer</text>
+<text x="498" y="346" font-size="22" fill="#cbd5e1">Compare reviewed baseline</text>
+<text x="910" y="274" font-size="27" font-weight="700">3. Review the PR</text>
+<text x="910" y="315" font-size="22" fill="#cbd5e1">Fix, rebuild and rescan</text>
+<text x="910" y="346" font-size="22" fill="#cbd5e1">Existing debt stays visible</text>
+<g fill="none" stroke="#67e8f9" stroke-width="5"><path d="M404 299h48m-14-12 14 12-14 12"/><path d="M816 299h48m-14-12 14 12-14 12"/></g>
+<text x="60" y="431" font-size="24">Alongside: component tests, authored journeys and human evaluation.</text>
+<text x="60" y="475" font-size="21" fill="#cbd5e1">A passing automated sample does not establish whole-site accessibility or conformance.</text>
+<text x="60" y="513" font-size="20" fill="#67e8f9">skilla11y.dev</text>
+</g>
+</svg>

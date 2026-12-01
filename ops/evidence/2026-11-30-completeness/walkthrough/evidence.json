@@ -1,0 +1,107 @@
+{
+  "evidence_kind": "real-browser-synthetic-fixture",
+  "observed_at": "2026-12-01T02:03:02.734Z",
+  "runtime": "v26.13.1",
+  "axe_version": "4.12.1",
+  "browser_version": "25.16.0",
+  "sandbox": "enabled",
+  "source_files_sha256": {
+    "scripts/test-baseline-demo.mjs": "706076c05fed0b339ed42bad76329b09398c1b777a5ef20f879619654ec2b67e",
+    "a11y-audit/scripts/discover.js": "be8d5f1c548c03ea686e69496e2f384aa17dadfae84a7b24e0f092015c89acf6",
+    "a11y-audit/scripts/scan.js": "513fc335e11f22671da6b280c50d61cc1c5531e7bd3d9f9a83821fc4da4ee8e8",
+    "a11y-audit/scripts/report.js": "20879ddd23ec2dda654bb65a13530b15373a6bcc5b5ec5f3bdaf578ea501102f"
+  },
+  "discovery": "discovery.json",
+  "discovered_pages": 3,
+  "selected_pages": 3,
+  "discovery_sha256": "efa88306ee45a031b7c5a1b413949ac260da5dff91d24b8184eada95586b4d6a",
+  "candidate_baseline": "candidate-baseline.json",
+  "candidate_baseline_sha256": "d3c9c67350d12189239fb4b9773b08fef5d1d1be80497bc5525566b9f9caaf09",
+  "initial_scan": "initial/scan.json",
+  "initial_report": {
+    "markdown": "initial/audit-2026-12-01.md",
+    "json": "initial/audit-2026-12-01.json"
+  },
+  "initial_findings": [
+    {
+      "fingerprint": "08300d428f59ce0af287de5f67967a36e6b6a11ecec416b8bbc382de2c5c9394",
+      "rule": "image-alt",
+      "impact": "critical",
+      "route": "/demo",
+      "url": "http://127.0.0.1:57360/demo",
+      "target": "#existing-image"
+    }
+  ],
+  "outcomes": [
+    {
+      "state": "unchanged",
+      "exit_code": 0,
+      "scanned_pages": 3,
+      "errors": 0,
+      "existing_count": 1,
+      "new_count": 0,
+      "new_findings": [],
+      "scan": "unchanged/scan.json",
+      "report": {
+        "markdown": "unchanged/audit-2026-12-01.md",
+        "json": "unchanged/audit-2026-12-01.json"
+      }
+    },
+    {
+      "state": "new",
+      "exit_code": 2,
+      "scanned_pages": 3,
+      "errors": 0,
+      "existing_count": 1,
+      "new_count": 1,
+      "new_findings": [
+        {
+          "fingerprint": "66d3c310fbd0a8a6b3bc3f6cf7550c6ddfdc29f14769cbe123b4ccece2348ac5",
+          "rule": "button-name",
+          "impact": "critical",
+          "route": "/demo",
+          "url": "http://127.0.0.1:57360/demo",
+          "target": "#new-button"
+        }
+      ],
+      "scan": "new/scan.json",
+      "report": {
+        "markdown": "new/audit-2026-12-01.md",
+        "json": "new/audit-2026-12-01.json"
+      }
+    },
+    {
+      "state": "restored",
+      "exit_code": 0,
+      "scanned_pages": 3,
+      "errors": 0,
+      "existing_count": 1,
+      "new_count": 0,
+      "new_findings": [],
+      "scan": "restored/scan.json",
+      "report": {
+        "markdown": "restored/audit-2026-12-01.md",
+        "json": "restored/audit-2026-12-01.json"
+      }
+    },
+    {
+      "state": "required-page-failure",
+      "exit_code": 1,
+      "scanned_pages": 2,
+      "errors": 1,
+      "existing_count": null,
+      "new_count": null,
+      "new_findings": null,
+      "scan": "required-page-failure/scan.json",
+      "report": {
+        "markdown": "required-page-failure/audit-2026-12-01.md",
+        "json": "required-page-failure/audit-2026-12-01.json"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic local fixture, not adoption or production-baseline acceptance.",
+    "No manual, assistive-technology, authenticated-state or external-provider evaluation.",
+    "Generated report recommendations are not evidence that manual testing occurred."
+  ]
+}

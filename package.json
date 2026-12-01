@@ -1,6 +1,6 @@
 {
   "name": "skill-a11y-audit",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "description": "Open accessibility regression evidence for large web estates, with template-aware sampling and legacy-friendly CI baselines.",
   "keywords": [
     "accessibility",
@@ -26,6 +26,8 @@
   "license": "MIT",
   "private": true,
   "scripts": {
+    "metadata:check": "node scripts/bundle-metadata.mjs --check",
+    "metadata:update": "node scripts/bundle-metadata.mjs",
     "build:site": "node scripts/build-site.mjs",
     "audit:deps": "node scripts/audit-deps.mjs",
     "audit:scanner": "node scripts/audit-deps.mjs --prefix=a11y-audit/deps --allowlist=ops/audit-allowlist.json",
@@ -41,7 +43,11 @@
     "eval:cli": "node a11y-audit/evals/test-cli-contract.js",
     "eval:cli:consumer": "node scripts/test-cli-contract-consumer.mjs",
     "eval:auth": "node a11y-audit/evals/test-auth-state.js",
-    "eval:security": "node a11y-audit/evals/test-security.js"
+    "eval:security": "node a11y-audit/evals/test-security.js",
+    "check:docs": "node scripts/check-docs.mjs",
+    "eval:docs": "node scripts/test-docs.mjs",
+    "eval:report": "node scripts/test-report-evidence.mjs",
+    "eval:walkthrough": "node scripts/test-baseline-demo.mjs"
   },
   "engines": {
     "node": ">=22.12.0"

@@ -1,11 +1,11 @@
 ---
 skill_bundle: a11y-audit
 file_role: reference
-version: 4
-version_date: 2026-09-07
-previous_version: 3
+version: 5
+version_date: 2026-11-30
+previous_version: 4
 change_summary: >
-  Adds major-gate acceptance and incomplete-review evidence.
+  Adds optional explicit scope and provenance summary without changing required v1 fields.
 ---
 
 # Output Contract
@@ -57,6 +57,28 @@ reasons. `criterion_review` carries `needs-review` criteria separately so the
 published v1 `matrix` vocabulary remains unchanged; the corresponding v1
 matrix value is `manual`, never an unqualified `pass`. Existing consumers may
 continue to read the original required fields.
+
+## Evidence summary
+
+Reports include an optional additive `evidence_summary` object and a prominent
+Markdown summary of recorded evidence. Existing v1 consumers may ignore it.
+It records requested/discovered/selected/scanned/error page counts, recorded
+gate policy/result, baseline counts/identity, engine and browser-adapter version,
+scan Node version, incomplete candidates, criteria needing review and untested
+scope. Missing source counts or versions remain JSON null and read as unknown;
+explicit zero remains zero. No discovery input means unknown discovery coverage.
+
+The browser-adapter package version is not actual Chromium identity. A baseline
+comparison alone does not establish that `fail-on: new` was selected. Gate policy
+and result are reported only when recorded by the scan; do not reconstruct them
+from finding counts. Recorded errors remain partial evidence even if imported
+gate metadata says pass. Sampling is not full route/state coverage, and this
+summary does not establish manual or assistive-technology acceptance.
+
+Shared rule/impact groups describe candidate patterns, not proven common source
+or a guaranteed group-wide fix. Confirm ownership and rescan before making those
+claims. The report's count of criteria needing review includes manual criteria;
+it is not a count of completed human tests.
 
 ## Delta Section
 

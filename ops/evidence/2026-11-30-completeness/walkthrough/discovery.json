@@ -1,0 +1,79 @@
+{
+  "discoverySchemaVersion": 2,
+  "source": "sitemap (http://127.0.0.1:57360/sitemap.xml)",
+  "runtimeUrl": "http://127.0.0.1:57360/",
+  "originPolicy": "same-origin",
+  "allowedOrigins": [
+    "http://127.0.0.1:57360"
+  ],
+  "sitemapPolicy": "approved-origins",
+  "discoveredOrigins": [
+    "http://127.0.0.1:57360"
+  ],
+  "blockedFetches": [],
+  "work": {
+    "documents": 4,
+    "totalBytes": 254,
+    "maxDocuments": 1000,
+    "maxTotalBytes": 67108864,
+    "maxTargets": 100000
+  },
+  "totalPages": 3,
+  "discoveredUrls": [
+    "http://127.0.0.1:57360/demo",
+    "http://127.0.0.1:57360/guides/start",
+    "http://127.0.0.1:57360/reference/cli"
+  ],
+  "selectedPages": 3,
+  "coverageRatio": "3 template groups, 3 pages selected",
+  "fingerprintedGroups": 0,
+  "apiManifest": null,
+  "routeGrouping": {
+    "schemaVersion": 1,
+    "mode": "heuristic",
+    "reason": "no-route-group-map",
+    "matchedRules": [],
+    "unmatchedUrls": [],
+    "ambiguousUrls": []
+  },
+  "groups": [
+    {
+      "pattern": "demo",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:57360/demo"
+      ],
+      "selected": [
+        "http://127.0.0.1:57360/demo"
+      ],
+      "reason": "top-level page — always included"
+    },
+    {
+      "pattern": "guides/*",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:57360/guides/start"
+      ],
+      "selected": [
+        "http://127.0.0.1:57360/guides/start"
+      ],
+      "reason": "singleton — always included"
+    },
+    {
+      "pattern": "reference/*",
+      "count": 1,
+      "urls": [
+        "http://127.0.0.1:57360/reference/cli"
+      ],
+      "selected": [
+        "http://127.0.0.1:57360/reference/cli"
+      ],
+      "reason": "singleton — always included"
+    }
+  ],
+  "scanList": [
+    "http://127.0.0.1:57360/demo",
+    "http://127.0.0.1:57360/guides/start",
+    "http://127.0.0.1:57360/reference/cli"
+  ]
+}

@@ -5,6 +5,166 @@
   "type": "object",
   "required": ["schema_version", "date", "tool", "standard", "pages", "summary", "violations", "matrix", "lighthouse"],
   "properties": {
+    "evidence_summary": {
+      "type": "object",
+      "description": "Optional recorded scan scope and interpretation limits. Null means not supplied, not zero.",
+      "properties": {
+        "requested_pages": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "discovered_pages": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "selected_pages": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "page_errors": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "incomplete_candidates": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gate_mode": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "gate_status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "axe_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "browser_adapter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "browser_adapter_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scan_node_version": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scanned_pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "criteria_needing_review": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_identity": {
+          "type": "string"
+        },
+        "untested_scope": {
+          "type": "string"
+        },
+        "baseline_comparison": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "accepted": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "existing": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "new": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "resolved": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "axe_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "accepted",
+            "existing",
+            "new",
+            "resolved",
+            "axe_version"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "requested_pages",
+        "discovered_pages",
+        "selected_pages",
+        "page_errors",
+        "incomplete_candidates",
+        "gate_mode",
+        "gate_status",
+        "axe_version",
+        "browser_adapter",
+        "browser_adapter_version",
+        "scan_node_version",
+        "scanned_pages",
+        "criteria_needing_review",
+        "baseline_identity",
+        "untested_scope",
+        "baseline_comparison"
+      ],
+      "additionalProperties": false
+    },
     "schema_version": { "const": 1 },
     "date": {
       "type": "string",

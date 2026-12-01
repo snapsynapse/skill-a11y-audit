@@ -12,6 +12,14 @@ focused on:
 - sample artifacts
 - repository validation and publishing support
 
+## Current lifecycle
+
+The owner selected a public read-only archive with no continuing public
+maintenance on November 30, 2026. That transition has not been executed. See
+[the roadmap](a11y-audit/ROADMAP.md) for the current direction; existing feature
+ideas are not a delivery commitment. Local completeness work does not promise
+contribution review or ongoing security/browser updates after archival.
+
 ## Before Opening a PR
 
 Use Node.js 22.12.0 or later. The CI matrix includes the exact minimum.
@@ -33,6 +41,36 @@ If you update bundle files, also keep these in sync:
 - `a11y-audit/MANIFEST.yaml`
 - `a11y-audit/CHANGELOG.md`
 - `a11y-audit/ROADMAP.md` when priorities or product boundaries change
+
+## Bundle Metadata
+
+Check inventory hashes, embedded versions and complete file coverage without writing:
+Literal
+```bash
+npm run metadata:check
+```
+For a deliberate update, first edit the source version headers and changelog.
+Choose the changed file's next inventory version explicitly. Include the changelog
+with a new highest version so the bundle revision advances. Files without headers,
+such as lockfiles, still need an explicit inventory version. The helper validates
+the entire candidate and changes only `a11y-audit/MANIFEST.yaml`; it preserves
+comments and notes and does not update source headers, guide pins or baselines.
+
+Repeat `--update` for every changed inventory file in the same invocation.
+The date must be the actual revision date in YYYY-MM-DD form. The following
+command updates one changed file plus the deliberately revised changelog.
+Replace: FILE_PATH -> the changed file's bundle-relative path, such as the path shown in the manifest.
+Replace: FILE_VERSION -> the explicitly selected next inventory version, matching its header when present.
+Replace: CHANGELOG_VERSION -> the new changelog version, higher than the current bundle revision.
+Replace: REVISION_DATE -> the actual revision date in YYYY-MM-DD form.
+Customize
+```bash
+npm run metadata:update -- --date REVISION_DATE --update FILE_PATH=FILE_VERSION --update CHANGELOG.md=CHANGELOG_VERSION
+```
+Missing/unlisted files, aliases, duplicate entries, decreasing versions and
+unselected drift fail before publication. Adding or removing inventory entries
+and writing change summaries remain reviewed edits. `npm run validate` retains
+the independent inventory validator and exercises the helper's mutation fixtures.
 
 ## Editing Rules
 
@@ -61,3 +99,31 @@ Include:
 - why it changed
 - how it was validated
 - any remaining gaps or unvalidated paths
+
+## Documentation and evidence checks
+
+Run the static documentation contract and its mutation fixtures:
+Literal
+```sh
+npm run check:docs
+npm run eval:docs
+```
+The check covers selected reader-facing Markdown links/anchors, HTML fragments
+and IDs, executable command labels/replacements, and synchronized llms copies.
+It does not establish external link availability or visual/browser acceptance.
+
+The workflow graphic source is `imgs/workflow.svg`. With librsvg installed,
+regenerate both PNG copies from the repository root (last rendered with
+rsvg-convert 2.63.4; fonts/renderers can change bytes):
+Literal
+```sh
+rsvg-convert -o imgs/og.png imgs/workflow.svg
+cp imgs/og.png docs/imgs/og.png
+```
+Guide 0.3.20 acquires v3.4.1 source and pins that release's executable bytes.
+Validation checks guide pins against the prepared source; the Pages gate also
+requires the selected release, site and acquisition artifacts to match. Keep
+current-source integrity and provider-confirmed publication evidence distinct.
+Do not overwrite a released tag, publish changed runtime bytes under an old
+version or bypass the Pages release identity gate. Retained v3.4.0 guide records
+are historical evidence, not verification of v3.4.1.

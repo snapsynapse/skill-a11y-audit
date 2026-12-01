@@ -4,12 +4,12 @@
 > Template-aware sampling, stable finding fingerprints, and accepted
 > baselines let CI block new barriers without requiring zero existing debt.
 
-Documentation version: 3.4.0. Updated: 2026-11-19.
+Documentation version: 3.4.1. Updated: 2026-11-30.
 Requires Node.js 22.12.0 or later. Managed dependencies: Puppeteer 25.16.0
 and axe-core 4.12.1. The reusable Action defaults to Node 22.
-v3.4.0 keeps sandboxing and approved origins, and requires complete discovery
+v3.4.1 retains sandboxing and approved origins, and requires complete discovery
 and successful HTML target readiness before any finding gate can pass.
-Release-specific source and Action examples pin v3.4.0.
+Release-specific source and Action examples pin v3.4.1.
 
 ## What this skill does
 
@@ -25,13 +25,32 @@ Release-specific source and Action examples pin v3.4.0.
 
 ## Where it fits
 
-- Use Storybook or authored Playwright tests for component and interaction coverage.
-- Use this project for repository-native evidence across large route and template sets.
-- Use an enterprise platform for hosted monitoring, program dashboards, and managed manual testing.
+Run after the target site's build and during PR review: build/serve, discover
+routes, review the sample, scan rendered representatives, compare against a
+human-reviewed baseline, then fix/rebuild/rescan. The CLI and Action work without
+an AI agent. Start without optional route/ownership maps if they are not reviewed.
+A green new-finding gate means no new automated findings in the scanned scope;
+existing debt and unscanned states remain. Operational failure is not a clean scan.
+
+- [Workflow walkthrough](https://github.com/snapsynapse/skill-a11y-audit/blob/main/WORKFLOW.md): first adoption, each PR, inputs/outputs and result triage.
+- [Storybook](https://storybook.js.org/docs/writing-tests/accessibility-testing/): existing component stories and variants.
+- [Playwright plus axe](https://playwright.dev/docs/accessibility-testing): authored journeys and interaction checkpoints.
+- [Pa11y CI](https://github.com/pa11y/pa11y-ci): simpler URL-list or sitemap scanning when this repo's planning is unnecessary.
+- [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview): a separate performance/SEO/accessibility audit, not this repo's native runner.
+- [Deque Developer Hub](https://docs.deque.com/developer-hub/2/en/dh-glossary/) or [BrowserStack Accessibility](https://browserstack.com/docs/accessibility): evaluate managed monitoring and shared review.
+- [W3C evaluation guidance](https://w3.org/WAI/test-evaluate/): human and assistive-technology evaluation that automated samples cannot replace.
+
+These are separate workflows, not bundled integrations. Keep existing tests if
+they already cover the needed scope and policy. This repo's fit is representative
+route planning, reviewed ownership and portable evidence across content sites.
 
 ## Boundaries
 
-- Automated evidence does not certify WCAG or legal conformance.
+- Automated evidence does not certify WCAG or legal conformance or replace manual assistive-technology evaluation.
+- Native execution uses axe-core and Puppeteer. Lighthouse is a separate optional audit, not a bundled scanner step.
+- Sampling omits pages and states. Matching rule/impact groups suggest possible shared causes, not proven source ownership or a guaranteed fix across all pages.
+- Baseline identity uses pathname, rule and selector; origin, query and named interaction state are excluded. Keep distinct sites/states in separately reviewed scopes.
+- Report JSON aggregates evidence; raw scanner JSON is a separate artifact. Live issue creation is separate from dry-run planning.
 - The skill reports findings and guidance; it does not modify application source.
 - It does not provide hosted monitoring, VPAT generation, or screen-reader simulation.
 
@@ -100,6 +119,6 @@ The agent selects final delivery using the workspace context.
   that every agent or model has been tested with v3.
 
 Authenticated inputs: pair --storage-state with --auth-targets for exact URL and visible-selector assertions. Cookies and local storage only; discovery stays unauthenticated. See a11y-audit/references/authenticated-scans.md in the repository.
-Guide 0.3.19 acquires v3.4.0; local checks do not establish hosted acceptance.
+Guide 0.3.20 acquires v3.4.1; local checks do not establish hosted acceptance.
 Security defaults: approved sitemap/navigation origins, bounded fetches, sandboxed Chrome and loopback-only Action serving.
 Read a11y-audit/references/network-policy.md before configuring additional origins or a sandbox override.

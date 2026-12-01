@@ -4,7 +4,7 @@ Assistant Guide: skill-a11y-audit
 identifier: assistant-guide
 profile: human-verifiable-assistant-guide
 profile-version: 0.7.0
-guide-version: 0.3.19
+guide-version: 0.3.20
 applies-to: skill-a11y-audit 3.4.x
 canonical-url: https://skilla11y.dev/.well-known/assistant-guide.txt
 repository-url: https://github.com/snapsynapse/skill-a11y-audit
@@ -18,7 +18,7 @@ manifest-url: https://skilla11y.dev/.well-known/assistant-guide-manifest.txt
 [/assistant-guide-metadata]
 
 Task scope
-Requires Node.js 22.12.0 or later. Current release: v3.4.0.
+Requires Node.js 22.12.0 or later. Current release: v3.4.1.
 This guide covers acquiring skill-a11y-audit and running a bounded local
 accessibility audit, including an optional reviewed baseline for new-finding
 CI gates. It does not authorize production deployment, access to private or
@@ -66,7 +66,7 @@ Actions
 id: acquire-skill
 class: networked, persistence-changing
 approval: required
-command: git clone --branch v3.4.0 --depth 1 https://github.com/snapsynapse/skill-a11y-audit SKILL_REPO
+command: git clone --branch v3.4.1 --depth 1 https://github.com/snapsynapse/skill-a11y-audit SKILL_REPO
 runner: argv
 cwd: TARGET_WORKSPACE
 egress: github.com
@@ -139,7 +139,7 @@ approval: required
 command: node SKILL_DIR/scripts/report.js --input SCAN_JSON --output-dir OUTPUT_DIR
 runner: argv
 cwd: TARGET_WORKSPACE
-exec-sha256: a12f61ece2fcec98f4ac9fc589aba74c8c0bc1e1ccb4d527259207c083f56aee
+exec-sha256: 20879ddd23ec2dda654bb65a13530b15373a6bcc5b5ec5f3bdaf578ea501102f
 notes: Writes the audit report only under the approved output directory.
 [/action]
 

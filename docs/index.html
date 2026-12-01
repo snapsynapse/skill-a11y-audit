@@ -23,13 +23,13 @@
   <meta property="og:title" content="skill-a11y-audit: Accessibility regression gates for large sites">
   <meta property="og:description" content="Template-aware accessibility evidence and legacy-friendly CI for large web estates.">
   <meta property="og:image" content="https://skilla11y.dev/imgs/og.png">
-  <meta property="og:image:alt" content="a11y-audit: Accessibility audit skill for Claude Code and Codex; axe-core, WCAG 2.1 AA, and Lighthouse.">
+  <meta property="og:image:alt" content="Skill A11y Audit: build and serve, scan representative pages, then review findings with the pull request.">
   <meta property="og:image:width" content="1272">
   <meta property="og:image:height" content="540">
   <meta property="og:url" content="https://skilla11y.dev/">
   <meta property="og:locale" content="en_US">
   <meta property="article:published_time" content="2026-02-06T00:00:00Z">
-  <meta property="article:modified_time" content="2026-11-18T00:00:00Z">
+  <meta property="article:modified_time" content="2026-11-30T00:00:00Z">
   <meta property="article:author" content="Sam Rogers">
   <meta property="article:publisher" content="https://snapsynapse.com/">
   <meta property="article:section" content="Open Patterns">
@@ -58,7 +58,7 @@
     "url": "https://skilla11y.dev/",
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://skilla11y.dev/" },
     "datePublished": "2026-02-06",
-    "dateModified": "2026-11-18",
+    "dateModified": "2026-11-30",
     "author": {
       "@type": "Person",
       "name": "Sam Rogers",
@@ -113,14 +113,14 @@
   "@type": "SoftwareSourceCode",
   "@id": "https://skilla11y.dev/#source-code",
   "name": "skill-a11y-audit",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "creativeWorkStatus": "Published",
   "codeRepository": "https://github.com/snapsynapse/skill-a11y-audit",
   "programmingLanguage": "JavaScript",
   "runtimePlatform": "Node.js >=22.12.0",
   "description": "Portable accessibility regression evidence with a JSON process adapter, managed Puppeteer 25.16.0, and axe-core 4.12.1.",
   "license": "https://opensource.org/licenses/MIT",
-  "dateModified": "2026-11-18"
+  "dateModified": "2026-11-30"
 }
   </script>
 
@@ -146,7 +146,7 @@
       --radius: 10px;
     }
 
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
     body {
       font-family: var(--font);
       color: var(--text);
@@ -235,7 +235,7 @@
       align-items: center;
       justify-content: center;
     }
-    .byline .sep { color: var(--border); }
+    .byline .sep { display: inline-block; height: 0.85em; border-left: 1px solid var(--text-muted); }
     /* Underline byline links: accent vs text-muted contrast is too low to rely on color alone */
     .byline a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 2px; }
     .byline a:hover { color: var(--accent-hover); text-decoration-color: var(--accent-hover); }
@@ -321,7 +321,7 @@
     .pipeline:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .pipeline .pipe-count { color: var(--accent); font-weight: 700; }
     .pipeline .pipe-step { color: var(--text); }
-    .pipeline .pipe-arrow { color: var(--text-muted); }
+    .pipeline .pipe-arrow { width: 1.25em; border-top: 2px solid var(--text-muted); }
     .pipeline-note { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin: -0.5rem 0 1.5rem; }
 
     /* Pillars */
@@ -431,6 +431,9 @@
 
     /* Responsive */
     @media (max-width: 768px) {
+      /* A wrapped sticky header can obscure focused links and code on narrow screens. */
+      nav { position: static; }
+      html { scroll-padding-top: 0; }
       h1 { font-size: 2rem; }
       .hero { padding: 3rem 0 2.5rem; }
       .pipeline { font-size: 0.85rem; }
@@ -460,7 +463,8 @@
       <span>skill-a11y-audit</span>
     </a>
     <div class="links mobile-compact">
-      <a href="#fit">Fit</a>
+      <a href="#workflow">Workflow</a>
+      <a href="#fit">Other tools</a>
       <a href="#baseline">Baseline</a>
       <a href="#install">Install</a>
       <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/a11y-audit/SKILL.md" target="_blank" rel="noopener">Skill</a>
@@ -478,38 +482,54 @@
 
 <section class="hero">
   <div class="container">
-    <h1>Prevent new accessibility barriers across large web estates.</h1>
-    <p class="subtitle">Open, self-hosted regression evidence for maintainers and coding agents. Template-aware sampling, stable findings, and legacy-friendly CI.</p>
+    <h1>Catch new automated accessibility findings after your site build.</h1>
+    <p class="subtitle">For documentation and content-heavy sites: scan representative rendered pages, compare against reviewed existing debt, and bring the evidence into PR review.</p>
     <p class="byline">
       By <a href="https://linkedin.com/in/samrogers" target="_blank" rel="noopener author">Sam Rogers</a>, <a href="https://snapsynapse.com/" target="_blank" rel="noopener">Snap Synapse LLC</a>
-      <span class="sep" aria-hidden="true">&middot;</span>
+      <span class="sep" aria-hidden="true"></span>
       Published <time datetime="2026-02-06">February 6, 2026</time>
-      <span class="sep" aria-hidden="true">&middot;</span>
-      Updated <time datetime="2026-11-18">November 18, 2026</time>
-      <span class="sep" aria-hidden="true">&middot;</span>
-      <span class="version">v3.4.0</span>
-      <span class="sep" aria-hidden="true">&middot;</span>
+      <span class="sep" aria-hidden="true"></span>
+      Updated <time datetime="2026-11-30">November 30, 2026</time>
+      <span class="sep" aria-hidden="true"></span>
+      <span class="version">v3.4.1</span>
+      <span class="sep" aria-hidden="true"></span>
       <a href="https://opensource.org/licenses/MIT" rel="license" target="_blank">MIT</a>
     </p>
-    <p>Authenticated scan inputs support cookies and local storage with explicit URL/readiness assertions. Discovery remains unauthenticated; deterministic journeys remain future work.</p>
-    <p class="annotation">v3.4.0 requires Node.js 22.12.0 or later and uses Puppeteer 25.16.0. <a href="https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.0">Release page.</a> Action examples pin the versioned release.</p>
-    <p class="hook">Strict accessibility gates are hard to adopt when a site already has debt. skill-a11y-audit discovers representative templates, preserves selector-level evidence, and can block only newly introduced findings instead of demanding a perfect first run.</p>
+    <p>Use the Node CLI or GitHub Action without an AI agent, or let a coding agent coordinate the same pipeline. The bundled scanner uses axe-core and Puppeteer.</p>
+    <p class="annotation">v3.4.1 requires Node.js 22.12.0 or later and uses Puppeteer 25.16.0. <a href="https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.1">Release page.</a> Action examples pin the versioned release.</p>
+    <p class="hook">Best fit: your content site has many routes and existing findings, and you want a reviewed page-scan gate in the repository. If your gap is component variants or interactive journeys, start with Storybook or Playwright instead.</p>
 
-    <img class="hero-img" src="/imgs/og.png" alt="a11y-audit: Accessibility audit skill for Claude Code and Codex. Powered by axe-core, WCAG 2.1 AA, and Lighthouse." width="1272" height="540">
+    <img class="hero-img" src="/imgs/og.png" alt="Skill A11y Audit workflow: build and serve, scan representative pages with axe-core and Puppeteer, then review the PR. Component tests, journeys and human evaluation remain separate." width="1272" height="540">
 
     <div class="pipeline" role="img" tabindex="0" aria-label="Historical example recorded before v3: 746 pages found, identified 16 template groups, 22 pages selected for scanning">
       <span class="pipe-count">746</span><span class="pipe-step">&nbsp;pages found</span>
-      <span class="pipe-arrow">&rarr;</span>
+      <span class="pipe-arrow" aria-hidden="true"></span>
       <span class="pipe-count">16</span><span class="pipe-step">&nbsp;templates</span>
-      <span class="pipe-arrow">&rarr;</span>
+      <span class="pipe-arrow" aria-hidden="true"></span>
       <span class="pipe-count">22</span><span class="pipe-step">&nbsp;pages scanned</span>
     </div>
     <p class="pipeline-note">Historical run on the EveryAILaw sitemap, recorded before v3.</p>
 
     <div class="cta-row">
-      <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/a11y-audit/SKILL.md" class="btn btn-primary" target="_blank" rel="noopener">Read the Skill</a>
+      <a href="#workflow" class="btn btn-primary">Find your workflow</a>
       <a href="https://github.com/snapsynapse/skill-a11y-audit" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
     </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="container">
+    <h2>Build your site. Check rendered pages. Review the PR.</h2>
+    <p>This check sits after the target site's build and alongside component, journey and human testing. It can scan a locally served build or an approved reachable preview. It does not build your application for you.</p>
+    <ol>
+      <li><strong>First adoption:</strong> discover the site, review selected and omitted scope, inspect findings, then commit a human-reviewed baseline if using the new-finding gate.</li>
+      <li><strong>Each PR:</strong> build and serve the site, discover representative routes, run axe-core, compare with that baseline, and retain scan and planning artifacts.</li>
+      <li><strong>Review:</strong> inspect new findings and operational failures, fix the responsible source, rebuild and rescan. A baseline update is a separate acceptance decision.</li>
+      <li><strong>Alongside it:</strong> keep component checks, authored interaction tests and manual assistive-technology evaluation. A passing sample is not a whole-site accessibility assessment.</li>
+    </ol>
+    <p><strong>A green new-finding gate means:</strong> no new automated findings compared with the accepted baseline in the scanned scope. Existing debt remains. A failed browser, discovery or required-page check is missing evidence, not a clean result.</p>
+    <p>Start without optional route/ownership maps if you cannot review them yet; remove those inputs from the starter and scan the full representative plan. Add reviewed maps when they reflect the site's actual structure and ownership.</p>
+    <p><a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/WORKFLOW.md">First-run walkthrough, PR steps and result triage</a> · <a href="#baseline">Baseline setup</a> · <a href="#fit">Tools for the other gaps</a></p>
   </div>
 </section>
 
@@ -521,7 +541,7 @@
     <div class="pillars">
       <div class="pillar">
         <h3>Template-aware sampling</h3>
-        <p>Large sites have hundreds of pages but only a handful of distinct templates. The skill identifies your templates, scans representatives from each group, and maps every violation to the template it affects. Fix one component; resolve issues across hundreds of pages.</p>
+        <p>Plan representative scans using route groups and reviewed ownership maps. Matching rule patterns suggest possible shared causes; confirm the responsible source and rescan after fixes. Sampling does not establish coverage of unscanned pages or states.</p>
       </div>
       <div class="pillar">
         <h3>Legacy-friendly regression gates</h3>
@@ -537,36 +557,59 @@
 
 <section id="fit">
   <div class="container">
-    <h2>Where it fits</h2>
-    <p class="fit-note">This is deliberately narrower than an accessibility-agent suite and lighter than an enterprise monitoring platform. It handles the repository-native regression layer between them.</p>
+    <h2>Which part of your workflow needs coverage?</h2>
+    <p class="fit-note">Choose the missing check. These tools are alternatives or companions, not bundled integrations; you do not need to adopt them all. Links point to their own setup and support documentation. Capabilities reviewed November 30, 2026.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Accessibility tool landscape comparison">
       <table>
         <thead>
           <tr>
-            <th scope="col">Layer</th>
-            <th scope="col">Best for</th>
-            <th scope="col">What this project adds</th>
+            <th scope="col">Your gap</th>
+            <th scope="col">Start with</th>
+            <th scope="col">Relationship to this repo</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">Storybook, Playwright, axe</th>
-            <td>Components, states, and authored test journeys</td>
-            <td>Site-wide route discovery and deterministic template representatives</td>
+            <th scope="row">Component variants</th>
+            <td><a href="https://storybook.js.org/docs/writing-tests/accessibility-testing/">Storybook accessibility tests</a></td>
+            <td>Check authored stories during development; rendered-page composition remains separate.</td>
           </tr>
           <tr>
-            <th scope="row">Accessibility agent suites</th>
-            <td>Guidance, remediation, standards research, and broad orchestration</td>
-            <td>A small executable evidence pipeline they can invoke without recreating scan logic</td>
+            <th scope="row">Login, dialogs and other journeys</th>
+            <td><a href="https://playwright.dev/docs/accessibility-testing">Playwright plus axe</a></td>
+            <td>Scan deliberate test checkpoints. This repo accepts storage state but does not run authored journeys.</td>
           </tr>
           <tr>
-            <th scope="row">Enterprise platforms</th>
-            <td>Hosted monitoring, dashboards, manual programs, and organizational reporting</td>
-            <td>Open, self-hosted artifacts and CI policy stored with the repository</td>
+            <th scope="row">Representative site scans with existing debt</th>
+            <td>Skill A11y Audit</td>
+            <td>Build/serve, discover, select, scan and review findings against accepted debt.</td>
+          </tr>
+          <tr>
+            <th scope="row">Simple URL lists or sitemap scans</th>
+            <td><a href="https://github.com/pa11y/pa11y-ci">Pa11y CI</a></td>
+            <td>An alternative when route/ownership planning is unnecessary. Compare gate semantics before migrating.</td>
+          </tr>
+          <tr>
+            <th scope="row">Performance, SEO and a separate accessibility score</th>
+            <td><a href="https://developer.chrome.com/docs/lighthouse/overview">Lighthouse</a></td>
+            <td>Run separately. A score does not replace finding-level gates or human evaluation.</td>
+          </tr>
+          <tr>
+            <th scope="row">Managed monitoring and shared review</th>
+            <td><a href="https://docs.deque.com/developer-hub/2/en/dh-glossary/">Deque Developer Hub</a> or <a href="https://browserstack.com/docs/accessibility">BrowserStack Accessibility</a></td>
+            <td>Evaluate managed workflows when needed; this repo provides local artifacts, not a hosted dashboard.</td>
+          </tr>
+          <tr>
+            <th scope="row">Keyboard, screen-reader and usability evaluation</th>
+            <td><a href="https://w3.org/WAI/test-evaluate/">W3C evaluation guidance</a> and human reviewers</td>
+            <td>Evaluate what automated rules and samples cannot establish. No green gate replaces this work.</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p>If your existing tests already cover the rendered states and finding policy you need, keep that workflow. Adopt this repo when representative route planning, reviewed ownership maps and portable PR evidence fill a gap. Lighthouse and live tracker writes are separate workflows; the bundled issue planner produces dry-run plans.</p>
+    <p>Baseline identity uses pathname, rule and selector, excluding origin, query parameters and named interaction state. Keep distinct sites and states in separately reviewed scopes. Use authored Playwright or Storybook checks for interaction coverage. Pa11y CI already supports multi-page scans; this project's distinction is the combined planning, ownership and evidence workflow.</p>
+    <p><a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/ops/accessibility-landscape-and-clarity-2026-11-30.md">Alternatives, integration recommendations and evidence limits</a> (researched November 30, 2026).</p>
     <p class="canonical-note"><strong>Best fit:</strong> public sites, documentation systems, government information services, static generators, and content estates with many URLs generated by shared templates.</p>
   </div>
 </section>
@@ -599,7 +642,7 @@
         <h3>3. Reuse the GitHub Action</h3>
 <p class="annotation">Replace: BUILD_DIR &rarr; repository-relative directory containing the built site.</p>
 <p class="annotation">Customize</p>
-<pre tabindex="0">- uses: snapsynapse/skill-a11y-audit/.github/actions/scan@v3.4.0
+<pre tabindex="0">- uses: snapsynapse/skill-a11y-audit/.github/actions/scan@v3.4.1
   with:
     serve-path: BUILD_DIR
     discover-url: http://127.0.0.1:8088/
@@ -625,7 +668,7 @@
       <p>axe-core stays at 4.12.1. Review any changed findings before updating an accepted baseline. Browser installation downloads the matching Chrome; <code>PUPPETEER_SKIP_DOWNLOAD=true</code> requires that browser already available in the configured cache.</p>
       <p><a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/a11y-audit/references/runtime-compatibility.md">Read runtime and browser installation guidance.</a></p>
     </div>
-    <p>Options are listed from simplest to most manual. The reviewed assistant acquisition uses a plain-text, hash-pinned <a href="https://guidecheck.org/" target="_blank" rel="noopener">GuideCheck</a> guide your assistant verifies and you approve before anything runs. Guide 0.3.19 acquires release-specific source. Verification evidence is retained in the repository release record. Verify the hosted result and exact guide hash before use.</p>
+    <p>Options are listed from simplest to most manual. The reviewed assistant acquisition uses a plain-text, hash-pinned <a href="https://guidecheck.org/" target="_blank" rel="noopener">GuideCheck</a> guide your assistant verifies and you approve before anything runs. Guide 0.3.20 acquires release-specific source. Verification evidence is retained in the repository release record. Verify the hosted result and exact guide hash before use.</p>
 
     <div class="code-grid">
       <div class="code-block">
@@ -636,7 +679,7 @@ https://skilla11y.dev/.well-known/assistant-guide.txt
 with GuideCheck (https://guidecheck.org/verify),
 report the achieved level and SHA-256,
 then follow its acquisition action with my approval.</pre>
-        <p class="annotation">Guide 0.3.19 acquires v3.4.0 source. Verify the deployed guide and report its achieved level and exact hash before use. The guide clones source without registering an agent-client skill. Use the Skills CLI for registration. Every action requires approval. <a href="/.well-known/assistant-guide.txt">Read and verify the guide</a> before use.</p>
+        <p class="annotation">Guide 0.3.20 acquires v3.4.1 source. Verify the deployed guide and report its achieved level and exact hash before use. The guide clones source without registering an agent-client skill. Use the Skills CLI for registration. Every action requires approval. <a href="/.well-known/assistant-guide.txt">Read and verify the guide</a> before use.</p>
       </div>
 
       <div class="code-block">
@@ -721,6 +764,7 @@ node a11y-audit/scripts/report.js \
     <div class="report-block">
       <h2>Sample output</h2>
       <p>A structured markdown report plus versioned JSON. Configure <code>output_mode</code> in <code>.a11y-audit/PROJECT_CONTEXT.md</code>; direct <code>report.js</code> runs write both files. The excerpt below is illustrative and abridged, not a verbatim report.</p>
+      <p>Actual local fixture artifacts: <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/ops/evidence/2026-11-30-completeness/walkthrough/new/audit-2026-12-01.md">generated report</a>, <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/ops/evidence/2026-11-30-completeness/walkthrough/new/scan.json">raw scanner JSON</a> and <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/ops/evidence/2026-11-30-completeness/walkthrough/evidence.json">three-route walkthrough outcomes</a>. Tested locally November 30, 2026 with Node 26.13.1, axe-core 4.12.1 and Puppeteer 25.16.0, sandbox enabled. These artifacts were captured during local v3.4.1 preparation; publication evidence is recorded separately. This is synthetic browser evidence, not adoption or manual accessibility acceptance. Public scan copies redact local home paths; findings are unchanged.</p>
 <pre tabindex="0">## Executive Summary
 Pages scanned: 22 of 746  ·  Template groups: 16
 Violations: 3  ·  Severity: 2 serious, 1 moderate
@@ -735,7 +779,7 @@ landmark-one-main     moderate  1          homepage
 
 ## Shared Template Patterns
 Shared issues on regulation/*, requires/*: color-contrast
-→ Fix the shared build template once → resolves across 116 pages.</pre>
+→ Inspect the candidate shared template; fix confirmed causes and rescan.</pre>
       <div class="cta-row" style="margin-top: 1.5rem;">
         <a href="https://github.com/snapsynapse/skill-a11y-audit/blob/main/a11y-audit/SKILL.md" class="btn btn-primary" target="_blank" rel="noopener">Read the full skill spec &rarr;</a>
         <a href="https://github.com/snapsynapse/skill-a11y-audit" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
@@ -748,7 +792,7 @@ Shared issues on regulation/*, requires/*: color-contrast
       <a href="https://paice.work/" target="_blank" rel="noopener">paice.work</a> or other platforms
       are derived from this source and should cite
       <a href="https://skilla11y.dev/">skilla11y.dev</a> as canonical.
-      Last substantive revision: <time datetime="2026-11-18">2026-11-18</time>.
+      Last substantive revision: <time datetime="2026-11-30">2026-11-30</time>.
       <a href="https://github.com/snapsynapse/skill-a11y-audit/commits/main/a11y-audit/SKILL.md" target="_blank" rel="noopener">Revision history &rarr;</a>
     </aside>
   </div>
@@ -780,7 +824,7 @@ Shared issues on regulation/*, requires/*: color-contrast
   <div class="container">
     <div class="footer-grid">
       <div class="footer-meta">
-        <p>skill-a11y-audit v3.4.0 &middot; <a href="https://opensource.org/licenses/MIT" rel="license" target="_blank">MIT</a></p>
+        <p>skill-a11y-audit v3.4.1 &middot; <a href="https://opensource.org/licenses/MIT" rel="license" target="_blank">MIT</a></p>
         <p>By <a href="https://linkedin.com/in/samrogers" target="_blank" rel="noopener author">Sam Rogers</a>, <a href="https://snapsynapse.com/" target="_blank" rel="noopener">Snap Synapse LLC</a>. Open, self-hosted accessibility evidence for maintainers and coding agents.</p>
         <p style="margin-top: 0.5rem;">See also: <a href="https://hardguard25.com/" target="_blank" rel="noopener">HardGuard25</a> &middot; <a href="https://gracefulboundaries.dev/" target="_blank" rel="noopener">Graceful Boundaries</a> &middot; <a href="https://skillprovenance.dev/" target="_blank" rel="noopener">Skill Provenance</a> &middot; <a href="https://knowledge-as-code.com/" target="_blank" rel="noopener">Knowledge as Code</a></p>
       </div>

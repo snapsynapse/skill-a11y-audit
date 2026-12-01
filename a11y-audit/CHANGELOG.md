@@ -1,14 +1,41 @@
 ---
 skill_bundle: a11y-audit
 file_role: reference
-version: 63
-version_date: 2026-11-19
-previous_version: 62
+version: 67
+version_date: 2026-11-30
+previous_version: 66
 change_summary: >
-  Prepares v3.4.0 with guide 0.3.19 and baseline-first adoption evidence.
+  Prepares v3.4.1 with report evidence, workflow clarity and release-bound guide pins.
 ---
 
 # Changelog
+
+## v3.4.1 -- 2026-11-30
+
+- Ship the bounded completeness and documentation work below: truthful shared-pattern reporting, optional evidence summary, matching-scope walkthrough, typed eval history and deterministic documentation checks.
+- Correct narrow-screen sticky-header focus obstruction; verify keyboard scrolling, skip navigation, narrow reflow and actual 200% Comet zoom.
+- Publish guide 0.3.20 with v3.4.1 acquisition and the new report executable pin. Preserve sandbox, origins, failure modes, explicit baseline review and release-to-site identity.
+- Keep dependency pins unchanged (axe-core 4.12.1, Puppeteer 25.16.0). No new engine, journey runner, live tracker service, conformance claim or public archive setting.
+
+## Unreleased completeness pass -- 2026-11-30
+
+- `scripts/report.js` and output contract/schema: qualify candidate shared causes and add optional scope/provenance summary, preserving unknown metadata and existing required v1 fields.
+- `SKILL.md` and `ROADMAP.md`: separate native, agent and human verification, document matching baseline scope and selected-but-unexecuted public archival.
+- `evals/run-evals.js`: add documentation mutation checks, report evidence cases and qualified historical/scenario evidence checks. The published guide remains pinned to immutable v3.4.0 source; local runtime integrity and release-to-site identity remain separate gates.
+- New eval evidence index and model-neutral agent scenarios distinguish retained historical evidence from unexecuted rubrics. No current agent-adherence pass is claimed.
+- Repository walkthrough and graphic: exercise a multi-route fixture with unchanged/new/restored/error outcomes, raw scan/report pairs and immutable baseline/plan bytes. No production baseline was accepted.
+
+## Unreleased clarity review -- 2026-11-30
+
+- `SKILL.md`: clarify the native axe/Puppeteer execution boundary, baseline identity limits, aggregated report JSON and dry-run tracker planning. Treat Lighthouse as a separately authorized project workflow; remove the unconditional browser sandbox override from its example.
+- Repository README, website source and discovery summaries: qualify sampling and candidate shared causes, remove misleading differentiation claims and link the dated alternatives review. No runtime, dependency, baseline, public maintenance policy or deployed content changes.
+
+## Unreleased maintenance -- 2026-11-30
+
+- `../scripts/bundle-metadata.mjs`: add read-only inventory checks and explicit path/version/date updates. Validate full coverage and headers before atomically replacing only the manifest; preserve comments and notes and reject unintended drift or file aliases.
+- `../scripts/test-bundle-metadata.mjs` and `evals/run-evals.js`: exercise drift, deliberate multi-file updates, idempotence, rejected metadata and filesystem aliases while preserving source and synthetic baseline bytes. Retain the independent existing inventory validator.
+- `../package.json` and `../CONTRIBUTING.md`: expose and document check/update commands and the human version/change-summary choices they require.
+- `MANIFEST.yaml` and `CHANGELOG.md`: advance inventory revision to 64. Runtime scanner, accessibility policy, package version 3.4.0 and immutable guide/release bytes remain unchanged.
 
 ## v3.4.0 -- 2026-11-19
 

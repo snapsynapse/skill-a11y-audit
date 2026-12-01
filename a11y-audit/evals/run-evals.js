@@ -2,11 +2,11 @@
 /*
 skill_bundle: a11y-audit
 file_role: evals
-version: 38
-version_date: 2026-11-19
-previous_version: 37
+version: 41
+version_date: 2026-11-30
+previous_version: 40
 change_summary: >
-  Verifies v3.4.0 candidate guide pins and bundle inventory helper.
+  Verifies v3.4.1 acquisition and current executable pins alongside evidence checks.
 */
 
 const assert = require('assert');
@@ -143,6 +143,8 @@ function validateSyntax() {
 function validateJsonFiles() {
   const files = [
     'a11y-audit/evals/evals.json',
+    'a11y-audit/evals/evidence-index.json',
+    'a11y-audit/evals/agent-adherence-scenarios.json',
     'a11y-audit/references/output-schema.json',
     'a11y-audit/assets/sample-output/audit-sample.json',
     'a11y-audit/deps/package.json',
@@ -159,6 +161,27 @@ function validateJsonFiles() {
   ];
   for (const file of files) readJson(repoPath(file));
   assertAuditJsonShape(readJson(repoPath('a11y-audit/assets/sample-output/audit-sample.json')));
+}
+
+function validateEvalEvidence() {
+  const original = readJson(repoPath('a11y-audit/evals/evals.json'));
+  const index = readJson(repoPath('a11y-audit/evals/evidence-index.json'));
+  assert.strictEqual(index.entries.length, original.length);
+  assert.deepStrictEqual(index.entries.map(entry => entry.eval_id), original.map(entry => entry.id));
+  index.entries.forEach((entry, i) => {
+    assert.strictEqual(entry.source, `evals.json#/${i}/results`);
+    assert.strictEqual(entry.recorded_date, original[i].results.date);
+    assert.strictEqual(entry.recorded_status, original[i].results.status);
+    assert.ok(entry.evidence_kinds.length > 0 && entry.not_established.length > 0);
+    assert.strictEqual(entry.tested_scope, original[i].results.notes[0]);
+  });
+  const pack = readJson(repoPath('a11y-audit/evals/agent-adherence-scenarios.json'));
+  assert.strictEqual(pack.execution.performed, false);
+  assert.strictEqual(new Set(pack.scenarios.map(entry => entry.id)).size, 6);
+  for (const scenario of pack.scenarios) {
+    assert.ok(scenario.request && scenario.setup);
+    assert.ok(scenario.required.length > 0 && scenario.forbidden.length > 0);
+  }
 }
 
 function validateManifestIntegrity() {
@@ -1193,7 +1216,7 @@ function installationSurfaceRegression() {
     assert.doesNotMatch(text, /--output-mode/, `${file} must not advertise an unsupported scanner flag`);
   }
   assert.match(surfaces[0][1], /npx skills use snapsynapse\/skill-a11y-audit --skill a11y-audit/);
-  assert.match(surfaces[0][1], /uses: snapsynapse\/skill-a11y-audit\/.github\/actions\/scan@v3\.4\.0/);
+  assert.match(surfaces[0][1], /uses: snapsynapse\/skill-a11y-audit\/.github\/actions\/scan@v3\.4\.1/);
   assert.match(surfaces[0][1], /scripts\/run-audit\.js/);
   assert.ok(fs.existsSync(repoPath('a11y-audit/ROADMAP.md')));
   assert.strictEqual(fs.existsSync(repoPath('a11y-audit/HANDOFF.md')), false);
@@ -1237,7 +1260,7 @@ function reusableActionRegression() {
   assert.match(action, /--changed-files "\$CHANGED_FILES"/);
   assert.match(action, /--base "\$CHANGED_BASE"/);
   assert.match(action, /^outputs:/m);
-  assert.match(starter, /uses: snapsynapse\/skill-a11y-audit\/.github\/actions\/scan@v3\.4\.0/);
+  assert.match(starter, /uses: snapsynapse\/skill-a11y-audit\/.github\/actions\/scan@v3\.4\.1/);
   assert.match(starter, /discover-url: http:\/\/127\.0\.0\.1:8088\//);
   assert.match(starter, /discover-group-map: \.a11y-audit\/route-group-map\.json/);
   assert.match(starter, /surface-map: \.a11y-audit\/surface-map\.json/);
@@ -1398,6 +1421,9 @@ function dependencyRuntimePolicy() {
 
 function assistantGuideArtifactRegression() {
   const candidateBytes = file => fs.readFileSync(repoPath(file));
+  // Release preparation binds the v3.4.1 guide to these candidate bytes.
+  // The unchanged Pages gate requires the eventual tag, source and staged
+  // artifact to match before deployment; no pre-existing tag is assumed here.
   const rootGuide = fs.readFileSync(repoPath('assistant-guide.txt'));
   const hostedGuide = fs.readFileSync(repoPath('docs/.well-known/assistant-guide.txt'));
   const text = rootGuide.toString('ascii');
@@ -1409,7 +1435,7 @@ function assistantGuideArtifactRegression() {
     assert.ok(Buffer.byteLength(line) <= 120, `assistant guide line ${index + 1} exceeds 120 bytes`);
   });
   assert.match(text, /^profile-version: 0\.7\.0$/m);
-  assert.match(text, /^guide-version: 0\.3\.19$/m);
+  assert.match(text, /^guide-version: 0\.3\.20$/m);
   assert.match(text, /^verifier-conformance: human-verifiable-assistant-guide-verifier >=0\.7\.0, <0\.8\.0$/m);
 
   assert.match(text, /Do not scan\nprivate or authenticated pages\./);
@@ -1440,7 +1466,7 @@ function assistantGuideArtifactRegression() {
     ['a11y-audit/scripts/scan.js', null],
     ['a11y-audit/scripts/report.js', null],
   ]);
-  // Candidate guide actions pin the executable bytes prepared for this release.
+  // Guide actions pin the candidate source that the release tag will acquire.
   for (const script of scriptHashes.keys()) {
     scriptHashes.set(script, crypto.createHash('sha256').update(candidateBytes(script)).digest('hex'));
   }
@@ -1458,17 +1484,17 @@ function assistantGuideArtifactRegression() {
 
   const manifest = fs.readFileSync(repoPath('docs/.well-known/assistant-guide-manifest.txt'), 'utf8');
   const digest = crypto.createHash('sha256').update(rootGuide).digest('hex');
-  assert.match(manifest, /^guide-version: 0\.3\.19$/m);
+  assert.match(manifest, /^guide-version: 0\.3\.20$/m);
   assert.match(manifest, new RegExp(`^guide-sha256: ${digest}$`, 'm'));
   assert.match(manifest, new RegExp(`^guide-bytes: ${rootGuide.length}$`, 'm'));
   assert.match(manifest, /^profile-version: 0\.7\.0$/m);
   assert.match(manifest, /^release-status: published$/m);
   assert.doesNotMatch(manifest, /^released-at:/m);
-  assert.match(manifest, /^immutable-release-url: https:\/\/github\.com\/snapsynapse\/skill-a11y-audit\/releases\/tag\/v3\.4\.0$/m);
+  assert.match(manifest, /^immutable-release-url: https:\/\/github\.com\/snapsynapse\/skill-a11y-audit\/releases\/tag\/v3\.4\.1$/m);
   const installer = text.match(/\[action\]\nid: acquire-skill\n([\s\S]*?)\[\/action\]/)[1];
   assert.doesNotMatch(installer, /exec-opaque:/);
   assert.match(installer, /approval: required/);
-  assert.match(installer, /git clone --branch v3\.4\.0 --depth 1/);
+  assert.match(installer, /git clone --branch v3\.4\.1 --depth 1/);
   assert.match(installer, /does not register an agent-client skill/);
   assert.doesNotMatch(installer, /npx|exec-opaque/);
 }
@@ -1504,6 +1530,11 @@ if (validateMode) {
   test('JSON files parse and sample output matches audit shape', validateJsonFiles);
   test('YAML and frontmatter files parse', validateYamlFiles);
   test('manifest paths, hashes, and embedded versions cover the complete bundle', validateManifestIntegrity);
+  test('bundle metadata updates preserve inputs and reject unintended drift', () => runNode(['scripts/test-bundle-metadata.mjs']));
+  test('workflow documentation links, labels and discovery copies', () => runNode(['scripts/check-docs.mjs']));
+  test('documentation check rejects targeted mutations', () => runNode(['scripts/test-docs.mjs']));
+  test('report evidence preserves scope, unknowns and candidate patterns', () => runNode(['scripts/test-report-evidence.mjs']));
+  test('historical eval evidence and unexecuted agent rubrics stay qualified', validateEvalEvidence);
   test('bootstrap-context smoke test creates workspace context', validateBootstrapSmoke);
 }
 

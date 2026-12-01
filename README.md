@@ -5,13 +5,50 @@
 [![skills.sh](https://skills.sh/b/snapsynapse/skill-a11y-audit)](https://skills.sh/snapsynapse/skill-a11y-audit)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Keep existing accessibility problems visible. Stop the next change from adding another one.
-This self-hosted scanner keeps selector-level findings in a reviewed baseline,
-reports them on every scan, and can fail CI when new findings appear.
+Add a rendered-page accessibility regression check after your site build and before PR review.
+
+Skill A11y Audit is for maintainers of documentation, public-information and
+content-heavy sites who need to check many routes without making every existing
+accessibility finding block every change. It discovers URLs, plans representative
+scans, runs axe-core, and compares findings with a human-reviewed baseline.
+
+It is a Node.js CLI and GitHub Action with coding-agent instructions. You can run
+it without an AI agent. The browser runner is Puppeteer; axe-core supplies the
+accessibility rules.
+
+## Where it goes in your workflow
+
+1. Build and serve your site, locally in CI or at an approved preview URL.
+2. Run this tool against the rendered pages: discover routes, review the sample,
+   scan representatives, and retain findings and coverage evidence.
+3. Review the result with the PR. With `fail-on: new`, new findings fail the gate;
+   accepted findings stay visible. Fix the source, rebuild and rescan.
+4. Keep component tests, interaction tests and human evaluation alongside this
+   check. A passing sample does not establish that the whole site is accessible.
+
+For first adoption, review current findings and commit a candidate baseline
+before enabling the new-finding gate. CI never accepts a baseline automatically.
+[Follow the first-run and PR walkthrough](WORKFLOW.md), or
+[adapt the GitHub Actions starter](#adopt-in-github-actions).
+
+## Is this the check you need?
+
+| What you need today | Start here |
+|---|---|
+| Representative rendered-page checks across a content site, with reviewed existing debt | This repo: [workflow walkthrough](WORKFLOW.md) |
+| Checks inside existing login, dialog or checkout tests | [Playwright plus axe](https://playwright.dev/docs/accessibility-testing) |
+| Checks for component variants you already maintain as stories | [Storybook accessibility tests](https://storybook.js.org/docs/writing-tests/accessibility-testing/) |
+| A straightforward list of URLs or sitemap scans in CI | [Pa11y CI](https://github.com/pa11y/pa11y-ci) |
+| Keyboard, screen-reader, usability or conformance evaluation | [Human evaluation and W3C guidance](https://w3.org/WAI/test-evaluate/) |
+
+You do not need every tool. If your existing test suite already covers the
+rendered states and finding policy you need, keep that workflow. This repo adds
+value when representative route planning, source-to-surface maps and portable
+review evidence solve a gap. [See the companion-tool map](#tools-for-the-other-parts-of-the-workflow).
 
 ## See the baseline gate work
 
-A [local synthetic browser trial](ops/security/evidence/2026-11-18/baseline-demo-local.json)
+A [three-route local browser walkthrough](ops/evidence/2026-11-30-completeness/walkthrough/evidence.json)
 kept one existing `image-alt` finding at `/demo` on `#existing-image`. Removing
 the accessible name from `#new-button` added one `button-name` finding:
 
@@ -34,11 +71,18 @@ Literal
 npm ci --prefix a11y-audit/deps
 node scripts/test-baseline-demo.mjs
 ```
+The November 30 walkthrough also discovers and scans three routes and tests a
+required-page 404. See the [actual generated report](ops/evidence/2026-11-30-completeness/walkthrough/new/audit-2026-12-01.md),
+[raw scan JSON](ops/evidence/2026-11-30-completeness/walkthrough/new/scan.json)
+and [aggregated report JSON](ops/evidence/2026-11-30-completeness/walkthrough/new/audit-2026-12-01.json).
+Artifact dates are UTC December 1; the local run date was November 30.
+Public scan copies redact local home paths; the [export manifest](ops/evidence/public-export.json) records transformations and original/export hashes.
+
 The script's baseline is a synthetic candidate. On a real site, inspect each
 rule, route, selector, and impact before a human accepts baseline debt.
 `--write-baseline` creates a candidate; the Action never accepts or refreshes
 one automatically. The [CI starter](a11y-audit/assets/ci/github-actions/accessibility-audit.yml)
-shows how to pin the v3.4.0 Action, serve one built page, compare it
+shows how to pin the v3.4.1 Action, serve one built page, compare it
 with a reviewed `.a11y-audit/baseline.json`, and retain scan output. A hosted
 red/green consumer run has not been claimed for this local example.
 
@@ -51,8 +95,8 @@ incomplete required sitemap fail regardless of finding gate mode. Representative
 template sampling and automated checks leave unscanned states and manual
 assistive-technology checks for separate review.
 
-v3.4.0 requires Node.js 22.12.0 or later, with managed Puppeteer 25.16.0
-and axe-core 4.12.1. See the [release preparation record](ops/v3.4.0-release-preparation.md)
+v3.4.1 requires Node.js 22.12.0 or later, with managed Puppeteer 25.16.0
+and axe-core 4.12.1. See the [release preparation record](ops/v3.4.1-release-preparation.md)
 for verification and publication status.
 
 ## Security execution defaults
@@ -68,7 +112,7 @@ adapter: `discovery.allowed_origins`). A separately isolated incompatible runner
 may explicitly use `--no-sandbox` (Action: `no-sandbox`, adapter: `scan.no_sandbox`).
 Read [network and browser policy](a11y-audit/references/network-policy.md) for
 limits, preview-host mappings and residual network-isolation requirements.
-Action examples pin the versioned v3.4.0 release.
+Action examples pin the versioned v3.4.1 release.
 
 ## Authenticated scan inputs
 
@@ -84,18 +128,37 @@ Maintainers and coding agents working on public, documentation, government, and 
 
 ## What problem it solves
 
-Most scanners operate one URL at a time, while strict CI gates are impractical on sites with existing debt. Skill A11y Audit samples large sites by template, produces deterministic evidence, and can fail CI only on newly introduced findings.
+Skill A11y Audit combines representative-page planning, repository-owned
+evidence and a reviewed-baseline gate. Other tools also scan multiple URLs and
+support known-issue workflows; the distinction is this combination of planning
+and artifact contracts, rather than a unique accessibility engine or baseline idea.
 
-## Where it fits
+## Tools for the other parts of the workflow
 
-| Layer | Best for | What this project adds |
+These are alternatives or companion workflows, not bundled integrations. Choose
+by the gap you need to fill; the linked projects own their installation and
+support contracts. Capabilities were reviewed November 30, 2026.
+
+| Workflow responsibility | Tool or practice | How it relates to this repo |
 |---|---|---|
-| Storybook, Playwright, axe | Components, states, and authored journeys | Site-wide discovery and deterministic template representatives |
-| Accessibility agent suites | Guidance, remediation, and broad orchestration | A small executable evidence pipeline agents can invoke |
-| Enterprise platforms | Hosted monitoring, dashboards, and managed programs | Open, self-hosted artifacts and CI policy stored with the repository |
+| Component variants during development | [Storybook accessibility tests](https://storybook.js.org/docs/writing-tests/accessibility-testing/) | Check authored stories; use rendered-page checks for deployed composition and route coverage. |
+| Authenticated journeys and interactive states | [Playwright plus axe](https://playwright.dev/docs/accessibility-testing) | Scan deliberate test checkpoints. This repo accepts storage state but does not execute authored journeys. |
+| Representative site scans and a reviewed debt gate | Skill A11y Audit | Build/serve, discover, select, scan and review evidence in the target repo. |
+| Simpler multi-URL CI scanning | [Pa11y CI](https://github.com/pa11y/pa11y-ci) | An alternative if route/ownership planning is unnecessary; compare finding identity policies before migrating. |
+| Performance, SEO and a separate accessibility score | [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview) | Run separately. Its score does not replace finding gates; this repo's native scanner does not execute it. |
+| Hosted monitoring and shared review | [Deque Developer Hub](https://docs.deque.com/developer-hub/2/en/dh-glossary/) or [BrowserStack Accessibility](https://browserstack.com/docs/accessibility) | Evaluate managed workflows when you need them; this repo supplies local artifacts, not a dashboard or scheduled monitoring service. |
+| Keyboard, focus, screen-reader and user evaluation | [W3C evaluation guidance](https://w3.org/WAI/test-evaluate/) and qualified human reviewers | Evaluate what automated rules and samples cannot establish. No green automated gate replaces this work. |
 
-This project does not certify conformance, modify application source,
-generate VPATs, simulate screen readers, or provide a hosted dashboard.
+This project does not modify application source, generate VPATs, simulate screen
+readers or certify conformance. Sampling does not test every route or state.
+Baseline identity uses pathname, rule and selector, excluding origin, query and
+named interaction state. Keep different sites and states in separately reviewed
+scopes. Matching rule/impact groups suggest possible shared causes; confirm the
+source and rescan before claiming a group-wide fix.
+
+The [workflow walkthrough](WORKFLOW.md) explains inputs, outputs and result
+triage. The [dated research review](ops/accessibility-landscape-and-clarity-2026-11-30.md)
+records comparison evidence and integration recommendations.
 
 ## Canonical URL
 
@@ -103,23 +166,23 @@ https://skilla11y.dev/
 
 ## Why
 
-Most accessibility tools require manual setup, produce raw violation
-dumps, and leave you to figure out what to fix first. This skill:
+This project keeps scan planning, findings and comparison policy in local,
+reviewable artifacts. It:
 
-- **Discovers your site structure automatically**: reads your sitemap
-  (or crawls navigation links) and identifies which page templates
-  exist, so a 700-page site gets audited by scanning ~20 representative
-  pages instead of all of them.
-- **Tells you what to fix and where**: groups violations by shared
-  template, so you know that fixing one `<nav>` element resolves the
-  issue across 200 pages, not just the one you scanned.
+- **Plans representative coverage**: reads a sitemap or crawls navigation
+  links, then groups URLs using path heuristics or a reviewed route map.
+  Sample size depends on the site and configuration; grouping is not proof
+  that pages share the same implementation or state.
+- **Points to possible shared fixes**: reports rules, selectors and repeated
+  rule/impact patterns across sampled pages. Verify the source owner and
+  rescan affected pages before claiming that one fix resolves an entire group.
 - **Installs its own dependencies**: axe-core and Puppeteer are
   resolved automatically. No `npm install` required in your project.
 - **Tracks progress over time**: pass a previous audit and the report
   shows what's fixed, what's new, and what changed.
-- **Maps evidence to the standard you answer to**: WCAG 2.1 AA by
-  default (cited by ADA Title II and EN 301 549), with WCAG 2.2 AA and
-  EN 301 549 clause-9 matrices selectable via `--standard`.
+- **Maps evidence to selected criteria**: WCAG 2.1 AA by default, with
+  WCAG 2.2 AA and EN 301 549 clause-9 matrices selectable via `--standard`.
+  A matrix is scoped evidence and manual-review guidance, not a legal assessment.
 
 ## What You Get
 
@@ -135,7 +198,7 @@ A structured report with:
 | Delta from Previous | Fixed, new, changed, and unchanged rules since last audit |
 | Remediation Priority | Violations ranked by severity |
 | Sampling Strategy | Template groups, page counts, selection rationale |
-| Shared Template Patterns | Which template groups have identical issues |
+| Shared Template Patterns | Matching rule/impact patterns that may suggest shared causes, subject to source review |
 
 Output modes:
 
@@ -143,7 +206,7 @@ Output modes:
 |------|--------|----------|
 | `markdown` | Markdown report | Human review, docs, PRs |
 | `markdown+json` | Report + JSON data file | CI, dashboards, trend tracking |
-| `markdown+issues` | Report + issue tracker tickets | GitHub, GitLab, Linear, Jira |
+| `markdown+issues` | Report + dry-run issue plan; separately approved agent-led tracker workflow | GitHub, GitLab, Linear, Jira |
 
 ## Install
 
@@ -163,9 +226,10 @@ Fetch and verify https://skilla11y.dev/.well-known/assistant-guide.txt
 with GuideCheck (https://guidecheck.org/verify), report the achieved
 level and SHA-256, then follow its acquisition action with my approval.
 ```
-Guide 0.3.19 acquires v3.4.0 source. The [hosted verification](ops/v3.4.0-hosted-guidecheck.json)
-matched the released guide hash and reached Level 3 with zero blockers and one
-accepted Pages header warning. Verify the current hosted result before use.
+Guide 0.3.20 acquires v3.4.1 source. The retained [hosted verification](ops/v3.4.0-hosted-guidecheck.json)
+belongs to guide 0.3.19 and v3.4.0; it reached Level 3 with zero blockers and one
+accepted Pages header warning. It is historical evidence, not v3.4.1 acceptance.
+Verify the current hosted result and exact guide hash before use.
 The guide clones release-specific source without registering an agent-client
 skill. Use the Skills CLI below for registration. Every action requires approval.
 
@@ -327,7 +391,7 @@ discovery plan, and selection evidence:
 Replace: BUILD_DIR -> repository-relative directory containing the built site
 Customize
 ```yaml
-- uses: snapsynapse/skill-a11y-audit/.github/actions/scan@v3.4.0
+- uses: snapsynapse/skill-a11y-audit/.github/actions/scan@v3.4.1
   with:
     serve-path: BUILD_DIR
     discover-url: http://127.0.0.1:8088/
@@ -398,19 +462,20 @@ assistant use:
 - Repository copy: [assistant-guide.txt](assistant-guide.txt)
 
 The guide is a plain-text instruction surface for acquiring release source and
-running public audits. Guide 0.3.19 acquires release-specific source; agent-client registration stays outside its action scope.
-Local and [hosted verification](ops/v3.4.0-hosted-guidecheck.json) are separate evidence.
-The hosted result matched the released guide hash and reached Level 3. The current
-hosted verifier does not award Level 4. Verify the current result before use.
+running public audits. Guide 0.3.20 acquires v3.4.1 source; agent-client registration stays outside its action scope.
+Local and hosted verification remain separate evidence. The retained
+[v3.4.0 hosted verification](ops/v3.4.0-hosted-guidecheck.json) matched that earlier
+guide hash and reached Level 3; it is not verification of the new guide. That
+verifier did not award Level 4. Verify the current result before use.
 This form claim does not establish safety or legal conformance.
 
 ## How It Works
 
 ### Template-Aware Sampling
 
-Large sites have hundreds of pages but only a handful of distinct
-templates. `discover.js` classifies every URL by its path pattern and
-selects representatives from each group:
+When a site has repeated page structures, `discover.js` groups discovered URLs
+by path heuristics or a reviewed map and selects representatives. This
+historical example illustrates a reduction, not a guaranteed coverage ratio:
 ```
 746 pages found via sitemap
 → 16 template groups identified
@@ -431,11 +496,13 @@ least complex variants.
 
 ### Shared Template Detection
 
-After scanning, the report cross-references violation fingerprints with
-template groups:
+After scanning, the report compares rule IDs and impacts across sampled pages
+and relates matching patterns to discovery groups. These patterns identify
+candidate shared causes, not proven common templates or complete affected-page
+counts. Verify source ownership and rescan the affected scope:
 ```
 Shared issues on `regulation/*`, `requires/*/*`, `authority/*`: dlitem
-→ Fix the shared build template once → resolves across 144 pages
+→ Inspect a possible shared source; verify each claimed affected scope after fixing
 ```
 ### Dependency Resolution
 
@@ -459,7 +526,7 @@ For skip-download behavior and cache configuration, read
 This repository has three release identifiers because the published
 surfaces move at different compatibility levels:
 
-- `package.json` uses the public repository release line, 3.4.0 for this release.
+- `package.json` uses the public repository release line, 3.4.1 for this release.
 - `a11y-audit/MANIFEST.yaml` uses the internal bundle inventory version,
   incremented whenever the skill bundle changes.
 - `assistant-guide.txt` uses the GuideCheck guide version, incremented
@@ -516,7 +583,7 @@ Detailed map contracts live in
 
 These recorded runs predate v3 and are not v3 consumer-validation claims.
 Release validation checks are listed in the
-[release preparation record](ops/v3.4.0-release-preparation.md).
+[release preparation record](ops/v3.4.1-release-preparation.md).
 
 | Site | Pages | Groups | Scanned | Violations | Key findings |
 |------|-------|--------|---------|------------|-------------|
@@ -551,7 +618,10 @@ a11y-audit/
 ```
 ## Sponsor
 
-Skill A11y Audit is free and open. If your team uses this skill, consider [sponsoring its development](https://github.com/sponsors/snapsynapse). See [SPONSORS.md](SPONSORS.md).
+Skill A11y Audit is free and open. The selected direction is a public archive;
+that transition has not been executed. Sponsorship does not purchase a future
+maintenance or feature commitment. See [SPONSORS.md](SPONSORS.md) and the
+[current roadmap](a11y-audit/ROADMAP.md).
 
 ## About
 

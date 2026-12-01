@@ -1,7 +1,12 @@
 # Sponsors
 
-a11y-audit is a [PAICE.work](https://paice.work/) project, maintained as a drop-in accessibility audit skill for AI coding agents.
+a11y-audit is an open accessibility regression workflow published by
+[Snap Synapse LLC](https://snapsynapse.com/). It can run as a Node CLI or GitHub
+Action, with optional instructions for coding agents.
 
-Thank you to the following sponsors for supporting this work:
+The owner selected a public read-only archive on November 30, 2026; that
+transition has not been executed. Sponsorship does not create a future
+maintenance, feature or support commitment. See the
+[current lifecycle direction](a11y-audit/ROADMAP.md#current-lifecycle-direction).
 
-<!-- Sponsors will be listed here as they join. -->
+Thank you to those who have supported the work.

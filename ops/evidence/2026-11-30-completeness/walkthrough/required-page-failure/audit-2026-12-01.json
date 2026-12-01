@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "tool": "a11y-audit report.js v7",
+  "standard": {
+    "id": "wcag21-aa",
+    "name": "WCAG 2.1 AA"
+  },
+  "pages": [
+    "http://127.0.0.1:57360/demo",
+    "http://127.0.0.1:57360/guides/start"
+  ],
+  "lighthouse": {
+    "status": "skipped",
+    "reason": "Lighthouse is a separate optional audit step"
+  },
+  "summary": {
+    "critical": 1,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0
+  },
+  "violations": [
+    {
+      "rule": "image-alt",
+      "impact": "critical",
+      "wcag": [
+        "1.1.1"
+      ],
+      "pages": [
+        "http://127.0.0.1:57360/demo"
+      ],
+      "instances": 1
+    }
+  ],
+  "matrix": {
+    "1.1.1": "fail",
+    "1.2.1": "manual",
+    "1.2.2": "not-applicable",
+    "1.2.3": "manual",
+    "1.2.4": "manual",
+    "1.2.5": "manual",
+    "1.3.1": "pass",
+    "1.3.2": "manual",
+    "1.3.3": "manual",
+    "1.3.4": "manual",
+    "1.3.5": "not-applicable",
+    "1.4.1": "not-applicable",
+    "1.4.2": "not-applicable",
+    "1.4.3": "pass",
+    "1.4.4": "not-applicable",
+    "1.4.5": "manual",
+    "1.4.10": "manual",
+    "1.4.11": "manual",
+    "1.4.12": "not-applicable",
+    "1.4.13": "manual",
+    "2.1.1": "not-applicable",
+    "2.1.2": "manual",
+    "2.1.4": "manual",
+    "2.2.1": "not-applicable",
+    "2.2.2": "not-applicable",
+    "2.3.1": "manual",
+    "2.4.1": "not-applicable",
+    "2.4.2": "pass",
+    "2.4.3": "manual",
+    "2.4.4": "not-applicable",
+    "2.4.5": "manual",
+    "2.4.6": "manual",
+    "2.4.7": "manual",
+    "2.5.1": "manual",
+    "2.5.2": "manual",
+    "2.5.3": "manual",
+    "2.5.4": "manual",
+    "3.1.1": "pass",
+    "3.1.2": "not-applicable",
+    "3.2.1": "manual",
+    "3.2.2": "manual",
+    "3.2.3": "manual",
+    "3.2.4": "manual",
+    "3.3.1": "manual",
+    "3.3.2": "not-applicable",
+    "3.3.3": "manual",
+    "3.3.4": "manual",
+    "4.1.1": "manual",
+    "4.1.2": "pass",
+    "4.1.3": "manual"
+  },
+  "audit_evidence": {
+    "violations": {
+      "counts": {
+        "critical": 1,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0,
+        "unknown": 0,
+        "total": 1
+      },
+      "rules": [
+        {
+          "rule": "image-alt",
+          "impact": "critical",
+          "instances": 1,
+          "url": "http://127.0.0.1:57360/demo",
+          "tags": [
+            "cat.text-alternatives",
+            "wcag2a",
+            "wcag111",
+            "section508",
+            "section508.22.a",
+            "TTv5",
+            "TT7.a",
+            "TT7.b",
+            "EN-301-549",
+            "EN-9.1.1.1",
+            "ACT",
+            "RGAAv4",
+            "RGAA-1.1.1"
+          ],
+          "best_practice_only": false
+        }
+      ]
+    },
+    "incomplete": {
+      "counts": {
+        "critical": 0,
+        "serious": 0,
+        "moderate": 0,
+        "minor": 0,
+        "unknown": 0,
+        "total": 0
+      },
+      "rules": []
+    }
+  },
+  "evidence_summary": {
+    "requested_pages": 3,
+    "discovered_pages": 3,
+    "selected_pages": 3,
+    "scanned_pages": 2,
+    "page_errors": 1,
+    "gate_mode": null,
+    "gate_status": null,
+    "baseline_comparison": null,
+    "baseline_identity": "rule + normalized pathname + normalized axe target; excludes origin, query and named interaction state",
+    "axe_version": "4.12.1",
+    "browser_adapter": "puppeteer",
+    "browser_adapter_version": "25.16.0",
+    "scan_node_version": null,
+    "incomplete_candidates": 0,
+    "criteria_needing_review": 31,
+    "untested_scope": "Pages and interaction states outside the recorded scan are untested by this evidence; manual and assistive-technology evaluation is not established."
+  },
+  "axe_version": "4.12.1",
+  "sampling": {
+    "source": "sitemap (http://127.0.0.1:57360/sitemap.xml)",
+    "originPolicy": "same-origin",
+    "discoveredOrigins": [
+      "http://127.0.0.1:57360"
+    ],
+    "blockedFetches": [],
+    "totalPages": 3,
+    "selectedPages": 3,
+    "groups": [
+      {
+        "pattern": "demo",
+        "count": 1,
+        "scanned": 1,
+        "entity": null
+      },
+      {
+        "pattern": "guides/*",
+        "count": 1,
+        "scanned": 1,
+        "entity": null
+      },
+      {
+        "pattern": "reference/*",
+        "count": 1,
+        "scanned": 1,
+        "entity": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "scope": "Local built landing page only; automated evidence, not human accessibility acceptance.",
+  "local_date": "2026-11-30",
+  "scan_generated_at": "2026-12-01T02:05:30.936Z",
+  "gate": {
+    "mode": "major",
+    "status": "pass",
+    "major_impacts": [
+      "critical",
+      "serious"
+    ],
+    "confirmed_major_instances": 0,
+    "nonblocking_instances": 0,
+    "best_practice_only_instances": 0,
+    "unknown_impact_instances": 0,
+    "blocking_incomplete_instances": 0,
+    "advisory_incomplete_instances": 0,
+    "scan_error_count": 0,
+    "reasons": []
+  },
+  "files_sha256": {
+    "docs/index.html": "734cf6f448d8051c7713c5d178d726226e989c12fd3b2df4062f6ea444017285",
+    "docs/imgs/og.png": "e08b4488106f24e21717ce831b0e0039395282660a733902de439c488e6d2431",
+    "imgs/workflow.svg": "80342b05e28dec7a01dee107cd4a910af120eb1e38a42b4de8ab028ef33a29e4",
+    "a11y-audit/scripts/scan.js": "513fc335e11f22671da6b280c50d61cc1c5531e7bd3d9f9a83821fc4da4ee8e8"
+  },
+  "runtime": "Node 26.13.1",
+  "axe_version": "4.12.1",
+  "puppeteer_package_version": "25.16.0",
+  "sandbox": "enabled",
+  "manual_review": {
+    "keyboard_focus": "not performed",
+    "zoom": "not performed",
+    "narrow_viewport": "not performed",
+    "assistive_technology": "not performed",
+    "reason": "Comet listed only about:blank before and after the owner shared the requested local preview tab. Stopped without another browser/controller or recovery navigation."
+  }
+}
