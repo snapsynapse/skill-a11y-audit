@@ -1,0 +1,84 @@
+{
+  "state": "prepared-uncommitted",
+  "source_before": "bf17a497f9b150c12fc56514267a2352003255ab",
+  "date": "2026-11-30",
+  "playlist_id": "PLD3ZryqTzRWY",
+  "position": 10,
+  "video_id": "HNWifB59G5k",
+  "video_title": "Skill A11y Audit: for the record",
+  "video_duration_seconds": 185,
+  "video_upload_date": "2026-11-30T20:36:18-08:00",
+  "scope": "Local preview in the existing shared Comet tab; not hosted verification.",
+  "automated_page_a11y": {
+    "engine": "axe-core",
+    "version": "4.12.1",
+    "rules_tags": [
+      "wcag2a",
+      "wcag2aa",
+      "wcag21a",
+      "wcag21aa"
+    ],
+    "adapter": "injected into existing Comet preview; outside native Puppeteer scanner path",
+    "viewports": [
+      {
+        "css_width": 1440,
+        "violations": 0,
+        "incomplete": 0,
+        "passes": 30
+      },
+      {
+        "css_width": 375,
+        "violations": 0,
+        "incomplete": 0,
+        "passes": 30
+      },
+      {
+        "css_width": 320,
+        "violations": 0,
+        "incomplete": 0,
+        "passes": 30
+      }
+    ],
+    "limitation": "Scanned page before player activation; cross-origin video usability and conformance are not established."
+  },
+  "browser_checks": {
+    "no_youtube_requests_before_click": true,
+    "skip_link_first_keyboard_target": true,
+    "transcript_link_opens_details": true,
+    "no_page_level_horizontal_overflow_at_320_375": true,
+    "playlist_index_zero_based": 9,
+    "playlist_video": "HNWifB59G5k",
+    "frame_title": "Skill A11y Audit: for the record",
+    "same_video_at_end": {
+      "state": 5,
+      "video": "HNWifB59G5k",
+      "time": 0
+    },
+    "page_errors": [],
+    "api_blocked_fallback_video": "HNWifB59G5k",
+    "record_anchor_survives_activation": true
+  },
+  "fixes": [
+    "Preserve record-video id on the replacement holder so page anchors remain usable.",
+    "Make the retained short command pre focusable when it overflows on mobile."
+  ],
+  "checks": {
+    "bundle": "47/47",
+    "cli_contract": "19/19",
+    "docs": "passed",
+    "search": "1 sitemap page, zero defects, zero infrastructure failures",
+    "root_and_scanner_advisory_audits": "no unreviewed high/critical advisories",
+    "metadata": "current",
+    "guidecheck": "local verifier 0.7.1, declared profile 0.7.0, achieved Level 3; zero blockers/warnings",
+    "release_site_identity": "passed against v3.4.1 clean extraction",
+    "actionlint": "v1.7.12 passed",
+    "zizmor": "v1.28.0 passed with 12 existing suppressions"
+  },
+  "not_run": [
+    "Native Puppeteer browser/auth/consumer CI matrices were not rerun locally for this docs-only candidate; runtime source and released guide are unchanged.",
+    "Hosted CI, deployment, live player and live HTTP checks require a later authorized push.",
+    "No assistive-technology, real-device, full conformance or new human guide attestation."
+  ],
+  "publication_hold": "Not cleared; retired page must be verified live first.",
+  "authority": "Copy approval required before commit. No push, metadata mutation, archive, upload or visibility change performed."
+}
