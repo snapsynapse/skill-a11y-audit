@@ -12,6 +12,10 @@ This record configures security audits of this repository's Node CLI, reusable A
 - Preference selected by Sam on 2026-10-26.
 - Preserve audit evidence under `ops/security/evidence/`. The public `docs/` tree is not the audit output location.
 
+## Current disposition, December 1, 2026
+
+The November 18 findings below were remediated and published in [v3.4.0](../v3.4.0-publication-receipt.md), with the fixes retained in [final release v3.4.1](../v3.4.1-publication-receipt.md). [The remediation record](remediation-2026-11-18.md) maps each finding to its fix and behavioral proof. Original audits and reproductions remain historical evidence. This reconciliation is not a new security audit or a continuing security-update promise.
+
 ## Known Finding IDs
 
 | ID | Severity | Status | Description |
@@ -25,22 +29,22 @@ This record configures security audits of this repository's Node CLI, reusable A
 | DEP-001 | Moderate | Resolved on main at 2c21b9a | fast-uri updated to 3.1.9 |
 | DEP-002 | High | Resolved on main at 2c21b9a | follow-redirects updated to 1.16.1 |
 | DEP-003 | High | Resolved on main at 2c21b9a | Puppeteer 25.16.0 graph includes Zod 4.6.7 |
-| SEC-007 | Medium | Open from November 18 audit | Preview server followed outward/hidden-target symlinks |
-| SEC-008 | Medium | Open from November 18 audit | Authenticated artifact directories could contain nested input aliases |
-| SEC-009 | Medium | Open from November 18 audit | Guide-pinned report entry executed unpinned imported scanner code |
-| SEC-010 | Medium | Open from November 18 audit | Missing/cyclic audit advisory references could return a clean gate |
-| SEC-011 | Low | Open from November 18 audit | Site staging permitted links outside reviewed docs |
-| SEC-012 | Low | Open from November 18 audit | Discovery lacked aggregate work budgets and child-document deduplication |
-| DEP-004 | Moderate | Open from November 18 audit | qs 6.16.0 advisory GHSA-6pq8-jhm2-2vcw; reachable stringify exposure not demonstrated |
-| RV-001 | Medium | Open from November 18 audit | New-findings gate accepted accessible HTTP 404 response as a scan success |
-| RV-002 | Medium | Open from November 18 audit | Native scanner and legacy adapter could overwrite accepted inputs via output aliases |
-| RV-003 | Medium | Open from November 18 audit | Required sitemap-child failure silently reduced discovered coverage |
-| RV-004 | Medium | Open from November 18 audit | Runtime discovery left XML entities literal and dropped multiline locations |
-| RV-005 | Medium | Open from November 18 audit | Bare fail-on flag silently disabled gate selection |
-| RV-006 | Low | Open from November 18 audit | Malformed relative href escaped extraction error guard |
-| RV-007 | Low | Open from November 18 audit | Search checker chained entity decode was incorrect |
+| SEC-007 | Medium | Fixed in released v3.4.0 | Preview server followed outward/hidden-target symlinks |
+| SEC-008 | Medium | Fixed in released v3.4.0 | Authenticated artifact directories could contain nested input aliases |
+| SEC-009 | Medium | Fixed in released v3.4.0 | Guide-pinned report entry executed unpinned imported scanner code |
+| SEC-010 | Medium | Fixed in released v3.4.0 | Missing/cyclic audit advisory references could return a clean gate |
+| SEC-011 | Low | Fixed in released v3.4.0 | Site staging permitted links outside reviewed docs |
+| SEC-012 | Low | Fixed in released v3.4.0 | Discovery lacked aggregate work budgets and child-document deduplication |
+| DEP-004 | Moderate | Fixed in released v3.4.0 | qs 6.16.0 advisory GHSA-6pq8-jhm2-2vcw; reachable stringify exposure not demonstrated |
+| RV-001 | Medium | Fixed in released v3.4.0 | New-findings gate accepted accessible HTTP 404 response as a scan success |
+| RV-002 | Medium | Fixed in released v3.4.0 | Native scanner and legacy adapter could overwrite accepted inputs via output aliases |
+| RV-003 | Medium | Fixed in released v3.4.0 | Required sitemap-child failure silently reduced discovered coverage |
+| RV-004 | Medium | Fixed in released v3.4.0 | Runtime discovery left XML entities literal and dropped multiline locations |
+| RV-005 | Medium | Fixed in released v3.4.0 | Bare fail-on flag silently disabled gate selection |
+| RV-006 | Low | Fixed in released v3.4.0 | Malformed relative href escaped extraction error guard |
+| RV-007 | Low | Fixed in released v3.4.0 | Search checker chained entity decode was incorrect |
 
-The dependency resolutions are delivered in v3.3.0. The immutable v3.2.0 release retains its original graph. No code finding is accepted risk merely because it remains open in this report.
+DEP-001 through DEP-003 shipped in v3.3.0; DEP-004 shipped in v3.4.0. The immutable v3.2.0 release retains its original graph. No code finding is accepted risk merely because it remains open in this report.
 
 ## October 26 remediation
 
@@ -53,6 +57,6 @@ Sam explicitly accepted the missing `X-Content-Type-Options: nosniff` response h
 
 ## November 18 review
 
-Full code review and security audit of local commit `44328e4786592540575d2ecf97a6103fe890f4eb` is recorded in [audit-2026-11-18.md](audit-2026-11-18.md), with synthetic reproducers and scan evidence in `evidence/2026-11-18/`. Six security-boundary findings, seven correctness/robustness findings and one dependency advisory remain open; no confirmed high/critical finding. All predate the handoff commit. This pass implemented no runtime fixes and granted no release, deployment, baseline or source acceptance. Historical GitHub ruleset and hosted identities were not freshly re-audited.
+Full code review and security audit of local commit `44328e4786592540575d2ecf97a6103fe890f4eb` is recorded in [audit-2026-11-18.md](audit-2026-11-18.md), with synthetic reproducers and scan evidence in `evidence/2026-11-18/`. At that audit, six security-boundary findings, seven correctness/robustness findings and one dependency advisory were open; no confirmed high/critical finding. All predate the handoff commit. This pass implemented no runtime fixes and granted no release, deployment, baseline or source acceptance. Historical GitHub ruleset and hosted identities were not freshly re-audited.
 
-Later remediation belongs in a separate stack PR. This record preserves the finding state at the November 18 audit.
+Subsequent remediation shipped in v3.4.0; see the current disposition above. The original audit preserves its November 18 observations.
