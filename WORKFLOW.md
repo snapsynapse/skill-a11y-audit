@@ -62,7 +62,10 @@ first-run/PR sequence against three disposable local routes. It requires the
 already installed, lock-verified scanner dependencies and their matching cached
 browser; it refuses to install packages or download Chrome. Use the separate
 [dependency/browser acquisition instructions](a11y-audit/references/runtime-compatibility.md)
-if those prerequisites are missing. Chromium sandboxing stays enabled.
+if those prerequisites are missing. Chromium sandboxing stays enabled by default.
+The isolated hosted fixture lane explicitly sets `A11Y_AUDIT_TEST_NO_SANDBOX=true`
+for runners without a usable sandbox; the evidence labels that override. It is
+not a setting for application audits.
 
 Run from the repository root. The script prints its temporary artifact directory
 and a JSON evidence record; it does not require prompted input.

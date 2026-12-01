@@ -30,6 +30,8 @@ const outputDir = args.length ? path.resolve(args[1]) : fs.mkdtempSync(path.join
 if (args.length) fs.mkdirSync(outputDir); // Fail rather than overwrite any existing directory or artifact.
 const sha = file => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const routes = ['/demo', '/guides/start', '/reference/cli'];
+// The hosted lane explicitly opts out only for this self-contained fixture.
+const fixtureNoSandbox = process.env.A11Y_AUDIT_TEST_NO_SANDBOX === 'true';
 let buttonNamed = true;
 let missingRequiredPage = false;
 let origin;
@@ -50,6 +52,7 @@ const server = http.createServer((request, response) => {
   response.end(html(route));
 });
 function run(script, flags) {
+  if (script === 'scan.js' && fixtureNoSandbox) flags = [...flags, '--no-sandbox'];
   return new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.join(root, 'a11y-audit/scripts', script), ...flags], { cwd: outputDir });
     let stdout = '', stderr = '';
@@ -135,7 +138,7 @@ try {
   }
   const evidence = { evidence_kind: 'real-browser-synthetic-fixture', observed_at: new Date().toISOString(),
     runtime: process.version, axe_version: initial.axe_version, browser_version: initial.browser_version,
-    sandbox: 'enabled', source_files_sha256: Object.fromEntries([
+    sandbox: fixtureNoSandbox ? 'explicit trusted-fixture override' : 'enabled', source_files_sha256: Object.fromEntries([
       'scripts/test-baseline-demo.mjs', 'a11y-audit/scripts/discover.js',
       'a11y-audit/scripts/scan.js', 'a11y-audit/scripts/report.js',
     ].map(file => [file, sha(path.join(root, file))])),
