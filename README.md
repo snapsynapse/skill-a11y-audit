@@ -1,5 +1,10 @@
 # Skill A11y Audit
 
+Retired from public maintenance on November 30, 2026. Sam was the only person running the project. Final release: [v3.4.1](https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.1). The workflow guidance and companion-tool links below are preserved; a frozen dependency set needs review before continued execution. GitHub archival is separate from this maintenance status.
+
+[![Watch the project record](https://skilla11y.dev/imgs/legacy-poster.jpg)](https://skilla11y.dev/#record-video)
+[Skill A11y Audit: for the record](https://skilla11y.dev/#record-video) · [Transcript](https://skilla11y.dev/#transcript)
+
 [![Validate Skill](https://github.com/snapsynapse/skill-a11y-audit/actions/workflows/validate-skill.yml/badge.svg)](https://github.com/snapsynapse/skill-a11y-audit/actions/workflows/validate-skill.yml)
 [![Product release](https://img.shields.io/github/v/release/snapsynapse/skill-a11y-audit?filter=v*)](https://github.com/snapsynapse/skill-a11y-audit/releases/latest)
 [![skills.sh](https://skills.sh/b/snapsynapse/skill-a11y-audit)](https://skills.sh/snapsynapse/skill-a11y-audit)
@@ -616,12 +621,12 @@ a11y-audit/
   evals/                # Eval definitions and recorded results
   assets/               # Sample outputs, CI starter assets
 ```
-## Sponsor
+## Maintenance status
 
-Skill A11y Audit is free and open. The selected direction is a public archive;
-that transition has not been executed. Sponsorship does not purchase a future
-maintenance or feature commitment. See [SPONSORS.md](SPONSORS.md) and the
-[current roadmap](a11y-audit/ROADMAP.md).
+Public maintenance ended on November 30, 2026. No ongoing contribution review,
+security update or browser-compatibility support is promised. The preserved
+[roadmap](a11y-audit/ROADMAP.md) records the project boundary and earlier ideas,
+not future delivery commitments.
 
 ## About
 

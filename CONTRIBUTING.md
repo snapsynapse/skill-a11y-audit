@@ -14,11 +14,12 @@ focused on:
 
 ## Current lifecycle
 
-The owner selected a public read-only archive with no continuing public
-maintenance on November 30, 2026. That transition has not been executed. See
-[the roadmap](a11y-audit/ROADMAP.md) for the current direction; existing feature
-ideas are not a delivery commitment. Local completeness work does not promise
-contribution review or ongoing security/browser updates after archival.
+Public maintenance ended on November 30, 2026 because Sam was the only person
+running the project. Read-only GitHub archival is a separate setting and is not
+claimed by this documentation. The development instructions below are retained
+for reproducibility and forks; they do not promise contribution review,
+security updates or continuing browser compatibility. The preserved
+[roadmap](a11y-audit/ROADMAP.md) is not a delivery commitment.
 
 ## Before Opening a PR
 
