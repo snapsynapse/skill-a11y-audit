@@ -1,6 +1,6 @@
-# Retired page preparation
+# Retired page record
 Repo scope, November 30, 2026. Local branch `codex/retired-page`; pre-retirement main `bf17a497f9b150c12fc56514267a2352003255ab`.
-## Proposed copy and behavior
+## Approved copy and behavior
 - Status: Retired from public maintenance on November 30, 2026.
 - Reason: Public maintenance ended because Sam was the only person running the project.
 - Title: Skill A11y Audit (Retired).
@@ -13,6 +13,14 @@ The project is not claimed to be GitHub-archived. No domain or registrar changes
 ## Verification
 [Structured local results](evidence/2026-11-30-retired-page/review.json) and retained desktop/mobile screenshots distinguish source checks, Comet browser checks and future hosted checks. The parent player-test checks were exercised in the existing Comet tab, preserving the user browser policy instead of launching the headless helper. The position/video/title, same-video end and blocked-API fallback checks passed.
 A small project-specific addition to the copied player retains the record anchor after activation; the shared skill template was not edited. A mobile scrollability defect in an existing command block was fixed with tabindex. No gate was weakened.
-## Approval and publication boundary
+## Approval and publication boundary at preparation
 The retired-page skill requires approval of changed copy before commit. Sam approved the changed copy on December 1, 2026 and explicitly authorized local commit, push and deployment after checks, followed by live-page and playlist verification. GitHub archival and YouTube mutations remain outside this authorization. The video publication hold is not cleared until the retired page is verified live. No YouTube upload, visibility change, caption upload or GitHub archival occurred.
 Authorized next: commit exact reviewed paths, then use the protected PR, exact-head checks, Pages release-byte gate, and live HTTP/player verification. Update the playlist registry and video hold evidence only after live verification. Keep the final release tag/assets immutable.
+
+## Published and verified, December 1, 2026
+[PR 52](https://github.com/snapsynapse/skill-a11y-audit/pull/52) merged the retirement page at `967b96c2ea4e68dc435294f4715cd317c750f4b3`. The approved page commit `29a9d47` was followed by stylesheet correction `aa06799` and banner contrast correction `a7ccebb`. Gemini 4 Neon High passed the complete final 41,721-byte public diff. All ten protected checks passed on exact head `a7ccebbba04d7bfabfa897232e468faa35795eec` in [PR validation](https://github.com/snapsynapse/skill-a11y-audit/actions/runs/46670461982); [main validation](https://github.com/snapsynapse/skill-a11y-audit/actions/runs/46671001271) and [Pages deployment](https://github.com/snapsynapse/skill-a11y-audit/actions/runs/46671001370) passed on the merge.
+The live HTML and poster returned HTTP 200 and matched reviewed bytes. HTML SHA-256: `293d279486d8c1c959f49f6fc00d777a99b17f8644820232ea3fe2b8bb10aad1`. Poster SHA-256: `4bcb31246d5ae0c26e68f3c57a08216853bed499b2ce6a52ca20e35d2bb25253`. The live anchored guide remained byte-identical at `25aaed65cd29fa42da18fb16b9b0a347c6c155d883c637d30d3af6b6b989fa8e`. Production search reported one sitemap page, zero defects and zero infrastructure failures.
+Live Comet verification played playlist position 10 (zero-based index 9), video `HNWifB59G5k`, duration 185 seconds, with frame title “Skill A11y Audit: for the record”. At the end it re-cued the same video (state 5, time 0), with no page errors. Blocking the IFrame API selected the shipped-video fallback; the record anchor survived activation and public oEmbed succeeded. The no-script facade links to the playlist. Live axe-core 4.12.1 checks reported zero violations and zero incomplete results at actual CSS widths 1440, 375 and 320, without page-level horizontal overflow. These are automated and browser observations, not conformance or assistive-technology acceptance.
+The page-live publication hold was satisfied by this verification. No YouTube upload, caption/visibility mutation or accompanying post publication occurred. The earlier preparation evidence remains a dated snapshot, not the current delivery state.
+## Final closeout authorization
+On December 1, 2026 Sam authorized the final documentation and agentic-surface closeout, commit/push after checks, and GitHub archival afterward. This documentation PR reconciles the operational queue, security dispositions and lifecycle discovery without changing released bundle, guide, tag or asset bytes. The archive setting is applied and read back after this PR merges; this record does not pre-claim that setting. Keep the canonical site and source available. A future re-cut replaces position 10 in the playlist; preserve old fallback cuts as Unlisted, and verify order after any swap.

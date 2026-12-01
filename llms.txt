@@ -9,7 +9,7 @@ Public maintenance ended because Sam was the only person running the project.
 Record video: https://skilla11y.dev/#record-video, number 10 in the "for the record" series playlist, https://youtube.com/playlist?list=PLD3ZryqTzRWY
 Final release: https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.1
 Code: https://github.com/snapsynapse/skill-a11y-audit
-The anchored assistant guide describes the final release and is unchanged.
+The immutable assistant guide describes the final release; its retained status: active is artifact metadata, not ongoing project maintenance. Review frozen dependencies before execution.
 Documentation version: 3.4.1. Updated: 2026-11-30.
 Requires Node.js 22.12.0 or later. Managed dependencies: Puppeteer 25.16.0
 and axe-core 4.12.1. The reusable Action defaults to Node 22.

@@ -453,12 +453,17 @@ configures checkout accordingly.
 
 The repository tests this exact consumer path against a served fixture. CI
 also runs actionlint for workflow semantics and zizmor for GitHub Actions
-security regressions before a release is published. Dependabot maintains
-immutable Action and root npm pins. The versioned scanner graph accepts
-security updates only; routine upgrades require synchronized eval and manifest
-changes.
+security regressions for the final release. Before retirement, Dependabot
+proposed immutable Action and root npm pin updates, and scanner updates required
+synchronized eval and manifest changes. This describes the historical release
+process; no dependency updates or ongoing security maintenance are promised.
 
 ## Assistant Guide
+
+The release-anchored guide retains `status: active` in its immutable v3.4.1
+metadata. That describes the preserved guide artifact; it is not an ongoing
+maintenance commitment. The project is retired. Review frozen dependencies
+before executing them.
 
 This repository publishes a GuideCheck `assistant-guide.txt` for bounded
 assistant use:
