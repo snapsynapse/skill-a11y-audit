@@ -1,0 +1,87 @@
+{
+  "head": "52fef4bc0634dfc94bcadc8d44d0b8716e76ebbb",
+  "base": "0c1a18854ce29605bfb1aaab0a3007c0bf0ea72a",
+  "model": "gemini-4-neon-high",
+  "diff_bytes": 1513965,
+  "diff_sha256": "46ace04f5d6bc76e8b21bfc0592b3957e3cb9fced55dbe90d9a53ffe6471a87e",
+  "truncated": false,
+  "parts": [
+    {
+      "part": 1,
+      "characters": 114987,
+      "sha256": "8d71a6c5d76126d4a8b1d97a31cc979619627224cce784d690415fa3aed04895"
+    },
+    {
+      "part": 2,
+      "characters": 114991,
+      "sha256": "5ec8ab9e17b282f7757aa7d851d69b7eae7a4c488d258c9c72c58ec74a5f06e8"
+    },
+    {
+      "part": 3,
+      "characters": 114925,
+      "sha256": "65c0de27723415c818108b95ca092af0c0c3e889d6e79eb7506cdd7ee170040c"
+    },
+    {
+      "part": 4,
+      "characters": 114989,
+      "sha256": "da08c63320b83d48c3f44bdfb172f31ef87f8253e71c5eddbc125c4e567521ee"
+    },
+    {
+      "part": 5,
+      "characters": 114996,
+      "sha256": "3b14caeab2c14f405e749c5254a517a2bd36fc04c881354902cc5797e3271267"
+    },
+    {
+      "part": 6,
+      "characters": 114902,
+      "sha256": "ce245f70236531d6dd18a6df3829ae0c63dde4c567517fc06033c2c515f4f2a2"
+    },
+    {
+      "part": 7,
+      "characters": 115000,
+      "sha256": "5131b589f9df36a51140a9be7932be83e95b82d4b25f7fa45b71489207bb66d2"
+    },
+    {
+      "part": 8,
+      "characters": 114996,
+      "sha256": "c884a757f5dff48ad6c78fab1f5e6b4a0a805786475df520f74b6871f75c350e"
+    },
+    {
+      "part": 9,
+      "characters": 114944,
+      "sha256": "3d1d1060f943a9a269425d7e09f98d3ddd9996987822c21bd9b778681d8213d4"
+    },
+    {
+      "part": 10,
+      "characters": 114984,
+      "sha256": "d7a4807049faa6073fb6a3a4e5bb133f11194266b134ddfee538ef6321b9a6a7"
+    },
+    {
+      "part": 11,
+      "characters": 114980,
+      "sha256": "4428252eb2e6bbbcba08985f82a23670db6bb279bf549a9d4eb821b2ee5145f8"
+    },
+    {
+      "part": 12,
+      "characters": 114984,
+      "sha256": "032eccd3942c36ab30f397798571fb49127055ded7b0f585d28b5b486ffa9ea0"
+    },
+    {
+      "part": 13,
+      "characters": 114924,
+      "sha256": "8905e5d7cc5b2d1ef370a9fdfe16cf13ae6b6c86cc8f5f8fff9246ccffd08750"
+    },
+    {
+      "part": 14,
+      "characters": 19305,
+      "sha256": "698e3a6fb5856ba2e32250ab4c4226875b00236e979849e90df17df2fa5c4e1e"
+    }
+  ],
+  "verdict_response": "VERDICT: PASS\n",
+  "completed_turns": 14,
+  "followup": {
+    "head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39",
+    "diff_sha256": "4cef50149195bff16a51770b92e2ceefdd23ae5f24f23cc9fc84cb4cb6ce5533",
+    "verdict": "PASS"
+  }
+}

@@ -3,54 +3,64 @@
   "repository": "snapsynapse/skill-a11y-audit",
   "profile": "versioned-skill",
   "authority": "R2",
-  "start_head": "03b4c37",
-  "candidate_head": null,
+  "start_head": "0c1a18854ce29605bfb1aaab0a3007c0bf0ea72a",
+  "candidate_head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39",
   "candidate_version": "3.4.1",
   "steps": [
     {
       "id": "local_validation",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "47/47 on 112a622f0c4ad2f3a8a2c2b8df8605c518bdff39; fresh merged-source archive extraction also 47/47. Receipt: ops/v3.4.1-publication-receipt.md",
+      "head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39"
     },
     {
       "id": "cross_vendor_review",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "Gemini 4 Neon High PASS on full sanitized diff at 52fef4b and follow-up 112a622f0c4ad2f3a8a2c2b8df8605c518bdff39; ops/v3.4.1-gemini-review.json",
+      "head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39"
     },
     {
       "id": "branch_push",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "https://github.com/snapsynapse/skill-a11y-audit/pull/50, head 112a622f0c4ad2f3a8a2c2b8df8605c518bdff39",
+      "head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39"
     },
     {
       "id": "protected_pr",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "https://github.com/snapsynapse/skill-a11y-audit/pull/50 merged at beaa4e3e161e064940dca806fe83576b3074e80c; ten checks passed in run 46569873364; no bypass",
+      "head": "112a622f0c4ad2f3a8a2c2b8df8605c518bdff39"
     },
     {
       "id": "merge_checks",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "https://github.com/snapsynapse/skill-a11y-audit/actions/runs/46570166197: ten successful jobs on beaa4e3e161e064940dca806fe83576b3074e80c",
+      "head": "beaa4e3e161e064940dca806fe83576b3074e80c"
     },
     {
       "id": "signed_tag",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "v3.4.1 object e732a0cd227f98af51eeb121d49037f6f46b0797 peels to beaa4e3e161e064940dca806fe83576b3074e80c; SSH ED25519 signature verified locally",
+      "head": "beaa4e3e161e064940dca806fe83576b3074e80c"
     },
     {
       "id": "release_assets",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "328 matching tracked files in tar/zip; clean extraction passed; all three downloaded assets match upload/provider SHA-256 and SHA256SUMS; see receipt",
+      "head": "beaa4e3e161e064940dca806fe83576b3074e80c"
     },
     {
       "id": "github_release",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.1; published 2026-12-01T03:42:45Z; draft=false, prerelease=false",
+      "head": "beaa4e3e161e064940dca806fe83576b3074e80c"
     },
     {
       "id": "pages_verification",
-      "status": "not_started",
-      "evidence": null
+      "status": "completed",
+      "evidence": "https://github.com/snapsynapse/skill-a11y-audit/actions/runs/46570166174: release byte identity, deployment and production search passed; eight live files match tag; root 200, missing route 404",
+      "head": "beaa4e3e161e064940dca806fe83576b3074e80c"
     }
-  ]
+  ],
+  "updated_at": "2026-12-01T03:44:00Z"
 }
