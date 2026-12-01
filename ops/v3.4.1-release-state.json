@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "repository": "snapsynapse/skill-a11y-audit",
+  "profile": "versioned-skill",
+  "authority": "R2",
+  "start_head": "03b4c37",
+  "candidate_head": null,
+  "candidate_version": "3.4.1",
+  "steps": [
+    {
+      "id": "local_validation",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "cross_vendor_review",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "branch_push",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "protected_pr",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "merge_checks",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "signed_tag",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "release_assets",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "github_release",
+      "status": "not_started",
+      "evidence": null
+    },
+    {
+      "id": "pages_verification",
+      "status": "not_started",
+      "evidence": null
+    }
+  ]
+}

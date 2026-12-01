@@ -1,0 +1,125 @@
+{
+  "local_date": "2026-11-30",
+  "review_kind": "Interactive Comet browser review with keyboard input, DOM measurements and screenshot inspection",
+  "target": "http://127.0.0.1:8765/",
+  "scope": "Local built landing page only; not a screen-reader test or conformance assessment",
+  "reviewed_files_sha256": {
+    "docs/index.html": "0c2051035b781cacf12cb0234630c418d0399af0b7597d6037de33ec784d3a1d",
+    "docs/imgs/og.png": "e08b4488106f24e21717ce831b0e0039395282660a733902de439c488e6d2431"
+  },
+  "findings": [
+    {
+      "issue": "Wrapped sticky navigation partly obscured focused table links/code at narrow widths",
+      "disposition": "Fixed locally: navigation is static at max-width 768px; desktop anchor scroll padding is 5rem",
+      "verification": {
+        "viewport_css_width": 320,
+        "focused": "Storybook accessibility tests",
+        "top": 374.265625,
+        "bottom": 437.328125,
+        "header_position": "static",
+        "fully_visible": true
+      }
+    }
+  ],
+  "checks": {
+    "skip_link": {
+      "initial_tab_revealed_link": true,
+      "keyboard_activation_target": "#main-content",
+      "next_focus": "Sam Rogers in main content",
+      "verified_at_default_and_200_percent": true
+    },
+    "focus": {
+      "sampled_indicators": "Default link outline and explicit button/code outlines visible",
+      "tab_and_shift_tab": "Observed forward and reverse traversal; no observed table/code focus trap",
+      "limitation": "Checks sampled keyboard behavior; not an exhaustive WCAG assessment. Smooth scrolling required settling before measuring."
+    },
+    "narrow_reflow": [
+      {
+        "css_width": 375,
+        "document_client_width": 360,
+        "document_scroll_width": 360
+      },
+      {
+        "css_width": 320,
+        "document_client_width": 305,
+        "document_scroll_width": 305
+      }
+    ],
+    "table_keyboard_scroll": {
+      "css_width": 320,
+      "scroll_left_before": 0,
+      "scroll_left_after": 148,
+      "maximum": 148,
+      "page_scroll_x": 0
+    },
+    "native_zoom": {
+      "percent": 200,
+      "set_by": "Owner using Comet browser menu",
+      "baseline_viewport_css": {
+        "width": 1458,
+        "height": 813
+      },
+      "zoomed_viewport_css": {
+        "width": 729,
+        "height": 406
+      },
+      "document_client_width": 721,
+      "document_scroll_width": 721,
+      "main_content_overflow_outside_table_code": []
+    },
+    "code_keyboard_scroll_at_zoom": {
+      "css_width": 320,
+      "scroll_left_before": 0,
+      "scroll_left_after": 104,
+      "reported_maximum": 103,
+      "rounding_note": "Native zoom caused subpixel rounding at the scroll limit.",
+      "page_scroll_x": 0,
+      "document_client_width": 312,
+      "document_scroll_width": 312,
+      "tab_exited_to_next_code_block": true
+    },
+    "automated_scan": {
+      "file": "website-scan.json",
+      "generated_at": "2026-12-01T02:16:00.899Z",
+      "gate": {
+        "mode": "major",
+        "status": "pass",
+        "major_impacts": [
+          "critical",
+          "serious"
+        ],
+        "confirmed_major_instances": 0,
+        "nonblocking_instances": 0,
+        "best_practice_only_instances": 0,
+        "unknown_impact_instances": 0,
+        "blocking_incomplete_instances": 0,
+        "advisory_incomplete_instances": 0,
+        "scan_error_count": 0,
+        "reasons": []
+      }
+    },
+    "assistive_technology": {
+      "performed": false,
+      "reason": "No screen-reader or real-device acceptance was claimed."
+    }
+  },
+  "browser_state_on_finish": {
+    "original_physical_viewport_restored": {
+      "width": 1458,
+      "height": 813
+    },
+    "native_zoom_percent": 200,
+    "scroll_y": 0,
+    "extra_tab_cleanup": "A repeat check retained old focus and opened the public author link; that tab was closed. The skip link was then explicitly targeted and rechecked."
+  },
+  "screenshots": [
+    "desktop-skip-link.png",
+    "narrow-320-keyboard.png",
+    "narrow-375.png",
+    "narrow-after-focus-fix.png",
+    "narrow-before-focus-fix.png",
+    "narrow-table-focus.png",
+    "zoom-200-top-settled.png"
+  ],
+  "capture_limit": "The native-zoom top screenshot was visually inspected. Scrolled native-zoom screenshot attempts were blank and discarded; code scrolling at zoom is supported by actual keyboard actions and DOM measurements, not those captures."
+}

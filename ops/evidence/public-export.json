@@ -1,0 +1,55 @@
+{
+  "kind": "synthetic-evidence-public-export",
+  "local_date": "2026-11-30",
+  "transformations": [
+    {
+      "path": "ops/evidence/2026-11-30-completeness/website-initial-scan.json",
+      "original_sha256": "0091bcfd70eae68a1783c75c211c329e658d35b4395c46bad4a1e7f5acc4d628",
+      "export_sha256": "b612eb8e1d3dce61cb26901d6c81a46aa80199de047ae752425faf5c537bf58c",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/website-final-scan.json",
+      "original_sha256": "921f91d238ea3e8013e90d9ef7793f207533d0ae9a05bb52cc1d879abb2f5997",
+      "export_sha256": "6753b6df2913551b6fc72e3eec86f6f8ddd170faabbfde2987c14a57a199f218",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/walkthrough/initial/scan.json",
+      "original_sha256": "879b47ff2442f2d1465e7ec267a4da76e2c2434f67bff4d9ab914a1a36f0212b",
+      "export_sha256": "21b45003c9189cbf4d60564fa05d03f8033e3f7f801dacfc7b414c24dd56e9d1",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/walkthrough/unchanged/scan.json",
+      "original_sha256": "ffba709e32e0454e3c01ac2d40d7653b012b76c881ed2816451a87fdcd30482d",
+      "export_sha256": "f10c24053b777788198d3271cc95b025fac6ff147f149f3879cb80db72916209",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/walkthrough/restored/scan.json",
+      "original_sha256": "a89ca7856ee33e0def9867639fea72c8f5cc5230589aabb93b60b3a3fd12d32c",
+      "export_sha256": "c3912199313c41e84e75db766d25dafe2232dec1b3828740e621ff0364676947",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/walkthrough/required-page-failure/scan.json",
+      "original_sha256": "12e732c2939238985be7bb0c46723749ac2a32d0c5951b07455a3561496964ba",
+      "export_sha256": "ecaba27ff29b9498765039475e453dd996a5ce3aa8446eea57992a335909fc8e",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-completeness/walkthrough/new/scan.json",
+      "original_sha256": "8911ba5aa5f584cb1f28c49014f331e6d6e7f07e4635c6a105fa055273200da0",
+      "export_sha256": "7785ce92809b4803e16df609cdf851291dcc3c04f303d182e8af69395fc65857",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    },
+    {
+      "path": "ops/evidence/2026-11-30-browser-review/website-scan.json",
+      "original_sha256": "76b7b158b6fa06abd35d2797f6eea2026cf7acc719d3d8d8e61f9566ace410ab",
+      "export_sha256": "ae6ca4cc96285f34e9f805c0b5142f394b851098cabca81ece01f545593dcbfe",
+      "transformation": "Local repository/home and temporary workspace provenance replaced with explicit symbolic fields; findings unchanged."
+    }
+  ],
+  "original_records": "Retained on the unpublished local planning branch; not a claim that sanitized files have original bytes."
+}

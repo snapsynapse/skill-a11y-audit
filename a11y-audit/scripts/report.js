@@ -2,11 +2,11 @@
 /*
 skill_bundle: a11y-audit
 file_role: script
-version: 9
-version_date: 2026-11-19
-previous_version: 8
+version: 10
+version_date: 2026-11-30
+previous_version: 9
 change_summary: >
-  Refreshes the scanner pin after transitive installed-version checks.
+  Qualifies shared-pattern claims and summarizes recorded scan evidence without inferring coverage.
 */
 
 const fs = require('fs');
@@ -47,7 +47,7 @@ function parseArgs(argv) {
 // Title II final rule and EN 301 549 V3.2.1 both cite WCAG 2.1 AA.
 const STANDARDS_DIR = path.join(__dirname, '..', 'references', 'standards');
 const DEFAULT_STANDARD = 'wcag21-aa';
-const REPORT_VERSION = 6;
+const REPORT_VERSION = 7;
 const OUTPUT_SCHEMA_VERSION = 1;
 
 function listStandards() {
@@ -304,12 +304,45 @@ function buildSummary(violationMap) {
   return summary;
 }
 
+// Keep unknown source metadata explicit. A report cannot reconstruct a scan's
+// selected gate mode or runtime from findings or a baseline comparison alone.
+function buildEvidenceSummary(scanData, discoverData, matrix, auditEvidence) {
+  const count = value => Number.isInteger(value) && value >= 0 ? value : null;
+  const text = value => typeof value === 'string' && value.length > 0 ? value : null;
+  const baseline = scanData.baseline && typeof scanData.baseline === 'object'
+    ? scanData.baseline : null;
+  return {
+    requested_pages: Array.isArray(scanData.urls) ? scanData.urls.length : null,
+    discovered_pages: count(discoverData?.totalPages),
+    selected_pages: count(discoverData?.selectedPages),
+    scanned_pages: scanData.results.length,
+    page_errors: Array.isArray(scanData.errors) ? scanData.errors.length : null,
+    gate_mode: text(scanData.gate?.mode),
+    gate_status: text(scanData.gate?.status),
+    baseline_comparison: baseline ? {
+      accepted: count(baseline.baseline_count),
+      existing: count(baseline.existing_count),
+      new: count(baseline.new_count),
+      resolved: count(baseline.resolved_count),
+      axe_version: text(baseline.baseline_axe_version),
+    } : null,
+    baseline_identity: 'rule + normalized pathname + normalized axe target; excludes origin, query and named interaction state',
+    axe_version: text(scanData.axe_version),
+    browser_adapter: text(scanData.browser),
+    browser_adapter_version: text(scanData.browser_version),
+    scan_node_version: text(scanData.node_version),
+    incomplete_candidates: count(auditEvidence.incomplete.counts.total),
+    criteria_needing_review: Object.values(matrix).filter(value => value === 'manual' || value === 'needs-review').length,
+    untested_scope: 'Pages and interaction states outside the recorded scan are untested by this evidence; manual and assistive-technology evaluation is not established.',
+  };
+}
+
 // ---------------------------------------------------------------------------
 // JSON output (per output-schema.json)
 // ---------------------------------------------------------------------------
 
 function buildJson(opts) {
-  const { date, pageUrls, violationMap, matrix, criterionReview, lighthouse, runtimeUrl, expectedUrl, axeVersion, standard, auditEvidence, acceptance } = opts;
+  const { date, pageUrls, violationMap, matrix, criterionReview, lighthouse, runtimeUrl, expectedUrl, axeVersion, standard, auditEvidence, acceptance, evidenceSummary } = opts;
   const violations = [];
   for (const v of violationMap.values()) {
     const wcag = v.tags.map(axeTagToSC).filter(Boolean);
@@ -332,6 +365,7 @@ function buildJson(opts) {
     violations,
     matrix,
     audit_evidence: auditEvidence,
+    evidence_summary: evidenceSummary,
   };
   if (expectedUrl) json.expected_url = expectedUrl;
   if (runtimeUrl) json.runtime_url = runtimeUrl;
@@ -459,7 +493,7 @@ const REMEDIATION_HINTS = {
 // ---------------------------------------------------------------------------
 
 function buildMarkdown(opts) {
-  const { date, projectName, pageUrls, violationMap, matrix, summary, contrastDetails, lighthouse, runtimeUrl, expectedUrl, discoverData, sharedTemplates, delta, standard, auditEvidence, acceptance } = opts;
+  const { date, projectName, pageUrls, violationMap, matrix, summary, contrastDetails, lighthouse, runtimeUrl, expectedUrl, discoverData, sharedTemplates, delta, standard, auditEvidence, acceptance, evidenceSummary } = opts;
   const lines = [];
   const ln = (s = '') => lines.push(s);
 
@@ -473,11 +507,35 @@ function buildMarkdown(opts) {
   ln(`| Project | ${normalizeCell(projectName)} |`);
   ln(`| Date | ${date} |`);
   ln(`| Standards | ${normalizeCell(standard.name)} |`);
-  ln(`| Tool Version | axe-core (via scan.js); report.js v1 |`);
+  ln(`| Tool Version | axe-core (via scan.js); report.js v${REPORT_VERSION} |`);
   if (runtimeUrl && expectedUrl && runtimeUrl !== expectedUrl) {
     ln(`| Runtime URL | ${normalizeCell(runtimeUrl)} (expected ${normalizeCell(expectedUrl)}) |`);
   }
   ln();
+
+  ln('### Evidence Summary');
+  ln();
+  ln('| Recorded evidence | Value |');
+  ln('|---|---|');
+  const known = value => value === null ? 'Unknown / not supplied' : normalizeCell(value);
+  ln(`| Requested / discovered / selected / scanned pages | ${known(evidenceSummary.requested_pages)} / ${known(evidenceSummary.discovered_pages)} / ${known(evidenceSummary.selected_pages)} / ${evidenceSummary.scanned_pages} |`);
+  ln(`| Page errors | ${known(evidenceSummary.page_errors)} |`);
+  ln(`| Recorded gate policy / result | ${known(evidenceSummary.gate_mode)} / ${known(evidenceSummary.gate_status)} |`);
+  const baseline = evidenceSummary.baseline_comparison;
+  ln(`| Baseline comparison | ${baseline ? `accepted ${known(baseline.accepted)}; existing ${known(baseline.existing)}; new ${known(baseline.new)}; resolved ${known(baseline.resolved)}; baseline axe ${known(baseline.axe_version)}` : 'Not recorded'} |`);
+  ln(`| Baseline identity | ${normalizeCell(evidenceSummary.baseline_identity)} |`);
+  ln(`| axe-core / browser adapter / adapter package / scan Node.js | ${known(evidenceSummary.axe_version)} / ${known(evidenceSummary.browser_adapter)} / ${known(evidenceSummary.browser_adapter_version)} / ${known(evidenceSummary.scan_node_version)} |`);
+  ln(`| Incomplete candidate instances | ${known(evidenceSummary.incomplete_candidates)}; review candidates, not confirmed violations |`);
+  ln(`| Criteria needing review | ${evidenceSummary.criteria_needing_review}; automated evidence does not establish human completion |`);
+  ln();
+  ln(normalizeCell(evidenceSummary.untested_scope));
+  ln();
+  ln('A baseline comparison does not establish the selected gate mode. Browser adapter package version is not the actual Chromium version. Use the raw scanner JSON for per-target findings and failures.');
+  ln();
+  if (evidenceSummary.page_errors > 0) {
+    ln('**Required-page errors are recorded. This report is partial evidence, not a clean scan; a recorded gate result does not waive those errors.**');
+    ln();
+  }
 
   // 2. Executive Summary
   ln('## Executive Summary');
@@ -719,9 +777,9 @@ function buildMarkdown(opts) {
     const originNote = discoverData.discoveredOrigins && discoverData.discoveredOrigins.length > 0
       ? ` Origins: ${discoverData.discoveredOrigins.map(normalizeCell).join(', ')}.`
       : '';
-    ln(`Pages were selected via template-aware sampling (discover.js). ${discoverData.totalPages} total pages were classified into ${discoverData.groups.length} template groups; ${discoverData.selectedPages} representative pages were scanned.${originNote}`);
+    ln(`Pages were selected via template-aware sampling (discover.js). ${known(evidenceSummary.discovered_pages)} total pages were classified into ${discoverData.groups.length} template groups; ${known(evidenceSummary.selected_pages)} representative pages were selected and ${pageUrls.length} scan result(s) were recorded.${originNote}`);
     ln();
-    ln('| Template Group | Total Pages | Scanned | Selection |');
+    ln('| Template Group | Total Pages | Selected | Selection |');
     ln('|---|---|---|---|');
     for (const g of discoverData.groups) {
       const entityLabel = g.entity && g.entity.count ? ` (${g.entity.count} ${g.entity.entityType})` : '';
@@ -734,14 +792,14 @@ function buildMarkdown(opts) {
   if (sharedTemplates && sharedTemplates.length > 0) {
     ln('### Shared Template Patterns');
     ln();
-    ln('Template groups with identical violation fingerprints share the same underlying issues. Fixing the shared template resolves the issue across all pages in those groups.');
+    ln('Sampled pages with matching rule IDs and impacts suggest candidate shared patterns. Matching patterns do not prove a shared source, component or underlying cause. Confirm ownership and rescan the affected scope after a fix; unscanned pages and states remain unverified.');
     ln();
     for (const st of sharedTemplates) {
       const patternList = st.patterns.map((p) => `\`${escapeInlineCode(p)}\``).join(', ');
       if (st.fingerprint === 'no violations') {
-        ln(`- **Clean:** ${patternList} — no violations detected`);
+        ln(`- **No violations in matching sampled results:** ${patternList}; incomplete checks and unscanned scope still need review.`);
       } else {
-        ln(`- **Shared issues on ${patternList}:** ${st.rules.map(normalizeCell).join(', ')}`);
+        ln(`- **Candidate shared pattern on ${patternList}:** ${st.rules.map(normalizeCell).join(', ')}`);
       }
     }
     ln();
@@ -802,9 +860,10 @@ function main() {
   // Generate outputs
   const auditEvidence = scanData.audit_evidence || buildAuditEvidence(scanData.results);
   const acceptance = scanData.gate || null;
-  const mdOpts = { date, projectName, pageUrls, violationMap, matrix: displayMatrix, summary, contrastDetails, lighthouse, runtimeUrl, expectedUrl, discoverData, sharedTemplates, delta, standard, auditEvidence, acceptance };
+  const evidenceSummary = buildEvidenceSummary(scanData, discoverData, displayMatrix, auditEvidence);
+  const mdOpts = { date, projectName, pageUrls, violationMap, matrix: displayMatrix, summary, contrastDetails, lighthouse, runtimeUrl, expectedUrl, discoverData, sharedTemplates, delta, standard, auditEvidence, acceptance, evidenceSummary };
   const markdown = buildMarkdown(mdOpts);
-  const json = buildJson({ date, pageUrls, violationMap, matrix, criterionReview, lighthouse, runtimeUrl, expectedUrl, axeVersion, standard, auditEvidence, acceptance });
+  const json = buildJson({ date, pageUrls, violationMap, matrix, criterionReview, lighthouse, runtimeUrl, expectedUrl, axeVersion, standard, auditEvidence, acceptance, evidenceSummary });
   if (discoverData) {
     json.sampling = {
       source: discoverData.source,

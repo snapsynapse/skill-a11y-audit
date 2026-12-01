@@ -3,12 +3,12 @@ name: a11y-audit
 description: >
   Run deterministic accessibility audits and regression gates on web
   projects, especially large sites with many routes and shared templates.
-  Combines axe-core and optional Lighthouse with template-aware sampling,
+  Combines axe-core with representative-page planning,
   stable finding fingerprints, accepted baselines, standards evidence
   mapping (WCAG 2.1 AA default, WCAG 2.2 AA, EN 301 549), manual check
   guidance, and structured reporting. Output is
   configurable: markdown report only, markdown plus machine-readable JSON,
-  or markdown plus issue tracker integration. Use this skill whenever the user mentions
+  or markdown plus dry-run issue planning and a separately approved agent-led tracker workflow. Use this skill whenever the user mentions
   "accessibility audit", "a11y audit", "WCAG audit", "accessibility check",
   "compliance scan", "accessibility baseline", "new accessibility
   regressions", or asks to check a web project for accessibility issues.
@@ -18,6 +18,20 @@ description: >
 ---
 
 # Accessibility Audit
+
+## Execution boundary
+
+The bundled path is an axe-core evidence and regression pipeline using
+Puppeteer, local JSON/Markdown artifacts and reviewed scan/baseline inputs.
+Route groups are planning evidence, not proof of shared source ownership.
+Matching rule/impact patterns are candidate shared causes; verify the source
+and rescan before claiming one fix resolves every page. Baseline identity uses
+rule, normalized pathname and selector; it does not distinguish origin, query
+or named journey state. Choose and review scope accordingly.
+
+Authored Playwright journeys, optional Lighthouse runs and live tracker writes
+are separate workflows, not capabilities automatically executed by the native
+scanner/adapter. Automated results require complementary human review.
 
 ## Authenticated targets
 
@@ -29,10 +43,10 @@ Discovery remains unauthenticated. Keep state out of version control and artifac
 
 ## Architecture
 
-This skill operates as a single layer. It reads the project environment,
-runs automated accessibility tools, maps findings to compliance standards,
-and produces output in a configurable format. No external skill dependency
-is required.
+The CLI and reusable Action execute deterministic tools without an AI agent.
+This skill tells a coding agent how to select scope, invoke those tools and
+explain evidence. Manual guidance and optional tracker actions remain separate
+from native scanning. No external skill dependency is required.
 
 Store project-specific audit state in the target workspace, not in the
 installed skill directory. Default path:
@@ -50,8 +64,8 @@ Prefer bundled helpers over ad hoc generation when they fit:
 
 - `scripts/bootstrap-context.js` creates a workspace-local
   `.a11y-audit/PROJECT_CONTEXT.md` from simple inputs.
-- `scripts/scan.js` runs reusable axe-based scans and records optional
-  Lighthouse execution intent. Use `--summary` to reduce output size
+- `scripts/scan.js` runs reusable axe-based scans and marks Lighthouse skipped.
+  Use `--summary` to reduce output size
   (keeps full violation detail, strips node data from passes/inapplicable).
 - `scripts/report.js` generates the markdown report and JSON data file
   from scan.js output. Handles the WCAG evidence matrix, violation
@@ -177,19 +191,19 @@ field in `.a11y-audit/PROJECT_CONTEXT.md`:
 |------|--------|----------|
 | `markdown` | Markdown report only | Human review, documentation |
 | `markdown+json` | Markdown report + JSON data file | CI integration, dashboards, trend tracking |
-| `markdown+issues` | Markdown report + issue tracker tickets | Active remediation workflow |
+| `markdown+issues` | Markdown report + dry-run issue plan; separately approved agent-led tracker writes | Reviewed remediation workflow |
 
-On first run, if no `output_mode` is set in
-`.a11y-audit/PROJECT_CONTEXT.md`, ask the user which mode they prefer
-and persist their choice by appending an `## Output Configuration`
-section to that file. If no context file exists, create it at the
-default path following `references/project-context-template.md`. Prefer
-`scripts/bootstrap-context.js` for first-run context creation when a
-simple generated file is sufficient.
+Use the output mode already requested by the user or configured in
+`.a11y-audit/PROJECT_CONTEXT.md`. Otherwise default to `markdown`; ask only if
+a missing preference changes the requested work. Persist context only within
+authorized workspace writes, following `references/project-context-template.md`.
+Prefer `scripts/bootstrap-context.js` for simple first-run context creation.
 
 The `markdown+json` mode writes a companion file alongside the report:
-`audit-YYYY-MM-DD.json` containing the raw axe-core results, Lighthouse
-scores, and the evidence matrix as structured data. This file is
+`audit-YYYY-MM-DD.json` containing aggregated findings, criterion evidence and
+execution metadata. Keep the scanner's original JSON separately for raw axe
+results. The native scanner records Lighthouse as skipped; a separately run
+Lighthouse result is a separate artifact, not automatically merged scores. The report JSON is
 machine-readable and can be consumed by CI pipelines, dashboards, or
 trend-tracking tools.
 
@@ -221,21 +235,28 @@ In the evidence matrix, confirmed violations take precedence as `Fail`; an axe
 `Needs review`. Do not show an unqualified pass for a criterion with unresolved
 incomplete evidence.
 
-For an established site with existing accessibility debt, prefer an
-accepted baseline over an all-or-nothing gate:
+For a site with existing debt, create a candidate against the same reviewed
+scan plan intended for CI. Review findings before accepting the baseline:
 
+Replace: DISCOVERY_JSON -> path to the reviewed discovery plan for the intended scan scope
+Customize
 ```bash
-# Create a baseline only after reviewing the current findings.
 node a11y-audit/scripts/scan.js \
-  --urls http://127.0.0.1:3000/ \
+  --discover DISCOVERY_JSON \
   --write-baseline .a11y-audit/baseline.json
+```
+After a human reviews and commits the candidate, compare without rewriting it:
 
-# Fail only when the current scan introduces a finding outside it.
+Replace: DISCOVERY_JSON -> path to the reviewed discovery plan for the intended scan scope
+Customize
+```bash
 node a11y-audit/scripts/scan.js \
-  --urls http://127.0.0.1:3000/ \
+  --discover DISCOVERY_JSON \
   --baseline .a11y-audit/baseline.json \
   --fail-on new
 ```
+A single-URL candidate does not establish a multi-route baseline. Compare the
+actual planned scope and retain omitted pages/states as untested evidence.
 
 The scanner fingerprints each finding from its axe rule, normalized
 route, and normalized axe target. Baselines record the axe-core version;
@@ -247,34 +268,41 @@ changes as an explicit acceptance decision.
 
 ## Pipeline
 
-An accessibility audit moves through six phases. Each phase produces data
-the next phase consumes. Phases 1-4 always run. Phase 5 produces output
-based on the configured output mode. Phase 6 runs only in
-`markdown+issues` mode and requires explicit user confirmation.
+Choose the path requested by the user. The six phases below describe agent
+coordination, not six capabilities automatically executed by the scanner.
 
-The user can request a partial run. Common patterns:
-- "Quick scan": Phases 1-2 only, results summarized in conversation
-- "Full audit": Phases 1-5, output per configured mode
-- "Audit with issues": Phases 1-6, report plus tracker tickets
+| Requested work | Native tools | Agent or human work | Completion evidence |
+|---|---|---|---|
+| Quick scan | Scan explicitly selected targets | Confirm scope; summarize findings without an unrequested report file | Raw scan outcome and any missing coverage |
+| Native pipeline | Discovery, optional changed-surface selection, scan, optional report via the adapter | Review configured inputs and baseline | Stage outcomes and retained artifacts |
+| Agent-assisted report | Native scan and report, selected standard matrix | Explain findings and add targeted manual recommendations | Report distinguishes automated evidence from unperformed manual checks |
+| Dry-run issue plan | `scripts/plan-issues.js` | Review deduplication and proposed tickets | Plan only, with no external writes |
+| Live tracker action | No native tracker execution | Configure provider, inspect the concrete plan and obtain explicit write authority | Actual provider result for each attempted write |
+
+Execute only the phases needed for that path. Lighthouse is an optional separate
+project workflow. Human testing is recorded only when it was actually performed.
 
 ### Phase 1 -- Environment Discovery
 
 **Purpose:** Understand the project before scanning.
 
 1. Read `.a11y-audit/PROJECT_CONTEXT.md` if it exists (standards, routes,
-   output mode, labels). If absent, create it via
-   `scripts/bootstrap-context.js` or from
-   `references/project-context-template.md`.
+   output mode, labels). If absent, use documented defaults; create context
+   via `scripts/bootstrap-context.js` only when workspace writes and persistence
+   are in scope, following `references/project-context-template.md`.
 2. Read `package.json` for tech stack, existing a11y tooling, and
    available browser automation (`puppeteer` / `playwright`).
 3. Build a scannable URL list from router config or HTML file glob.
    For sites with many pages (>15 routes), prefer `scripts/discover.js`
    to classify pages into template groups and select representatives.
-   Review the scan plan with the user before proceeding to Phase 2.
-4. Confirm a dev server is reachable. Check `.claude/launch.json` and
-   platform-specific references for launch hints. If the app starts on a
-   different URL than expected, switch to the live URL, record the
-   mismatch, and update the context file.
+   Confirm the plan fits the user's approved target scope; resolve unknown
+   origins, credentials or material scope changes before scanning.
+4. Confirm the intended application is reachable. Check `.claude/launch.json`
+   and platform-specific references for launch hints. If its URL differs,
+   verify application identity from the known server/build and expected page
+   content or readiness assertion. Reachability alone is insufficient. Use the
+   verified URL only within approved scope, record both URLs, and update context
+   only when that workspace write is authorized. Otherwise report the mismatch.
 5. Confirm Node.js 22.12.0 or later and installation authority for missing
    dependencies, stale managed Puppeteer replacement, and browser downloads.
 
@@ -308,13 +336,15 @@ The reusable scanner should:
 4. Closes the browser
 5. Writes raw results to JSON
 
-Example invocation:
-
+Replace: WORKSPACE_PATH -> path to the target workspace containing the approved application
+Replace: DISCOVERY_JSON -> path to its reviewed discovery scan plan
+Replace: SCAN_JSON -> writable path for raw scanner output
+Customize
 ```bash
 node a11y-audit/scripts/scan.js \
-  --root . \
-  --discover /tmp/a11y-discover.json \
-  --output /tmp/a11y-scan.json \
+  --root WORKSPACE_PATH \
+  --discover DISCOVERY_JSON \
+  --output SCAN_JSON \
   --summary
 ```
 
@@ -335,27 +365,14 @@ scanner path. Keep the installed skill and its pinned manifest intact.
 
 #### Lighthouse Scanning
 
-Run Lighthouse CLI against each target URL:
-
-```bash
-npx lighthouse <url> \
-  --output=json \
-  --output-path=stdout \
-  --only-categories=accessibility \
-  --chrome-flags="--headless --no-sandbox" \
-  --quiet
-```
-
-Parse the JSON output. Extract:
-- `categories.accessibility.score` (0-1, multiply by 100)
-- `audits` where `score !== 1` (failed or partial audits)
-- Each audit's `description` and `details.items`
-
-If Lighthouse is unavailable or fails (common in CI environments), skip
-it and note the gap in the report. In the executive summary and
-methodology, explicitly say whether Lighthouse was skipped because the
-CLI was missing, Chrome launch failed, or another runtime error
-occurred. axe-core results alone are sufficient for a valid audit.
+The native scanner does not execute Lighthouse. If a project needs its score
+or other audit categories, use a separately reviewed project-owned Lighthouse
+workflow after approving package/browser acquisition and target access. Preserve
+Chromium sandbox defaults; any incompatible-runner override requires its own
+explicit authorization and isolation review. Retain Lighthouse output separately
+with its runtime/version and scope. Describe whether it ran, was omitted, or
+failed; do not invent or merge scores into the native scan evidence. An axe-only
+scan supplies the native tool's scoped evidence, not full accessibility coverage.
 
 #### Scope Control
 
@@ -365,8 +382,9 @@ occurred. axe-core results alone are sufficient for a valid audit.
 - If more than 10 routes exist and no discover plan is available, ask
   the user which to scan or whether to scan all
 - The user can provide a specific URL list to override discovery
-- For SPAs: navigate via the router, not by reloading the page (some
-  routes may not work as direct URLs)
+- For SPAs: the native scanner navigates directly to each target URL. Verify
+  the application serves that route correctly. Authored router interactions need
+  a separately scoped journey workflow; do not imply the scanner performs them.
 
 #### Result Structure
 
@@ -377,8 +395,8 @@ For each page, collect:
   `tags` (WCAG criteria), `nodes` (affected elements with selectors)
 - `passes`: count of passing rules
 - `incomplete`: rules that could not be fully evaluated
-- `lighthouseScore`: 0-100 (if available)
-- `lighthouseAudits`: failed audit details (if available)
+- Native Lighthouse status: skipped; retain separately executed Lighthouse
+  output as a distinct artifact with its own runtime, scope and outcome
 
 ### Phase 3 -- Standards Evidence Mapping
 
@@ -390,12 +408,11 @@ Criteria matrices are data files in `references/standards/`, selected
 with `--standard <id>`:
 
 - `wcag21-aa` (default): all 50 WCAG 2.1 Level A and AA criteria.
-  Cited by the ADA Title II final rule and EN 301 549 V3.2.1.
 - `wcag22-aa`: all 55 WCAG 2.2 Level A and AA criteria (4.1.1 Parsing
   removed; 2.4.11, 2.5.7, 2.5.8, 3.2.6, 3.3.7, 3.3.8 added).
-- `en301549`: EN 301 549 V3.2.1 clause 9 (Web), the harmonised standard
-  under the European Accessibility Act; renders clause numbers alongside
-  the one-to-one WCAG 2.1 criteria mapping.
+- `en301549`: EN 301 549 V3.2.1 clause 9 (Web); renders clause numbers
+  alongside the one-to-one WCAG 2.1 criteria mapping. Select legal applicability
+  separately from the automated evidence matrix.
 
 Map the `standards` value in `.a11y-audit/PROJECT_CONTEXT.md` to the
 matching id (e.g., `WCAG 2.2 AA` → `wcag22-aa`; `EN 301 549` as primary
@@ -429,10 +446,11 @@ Phase 2 results to focus manual effort:
   items (SC 1.3.1, 4.1.3, 3.3.1, 3.3.2)
 - If axe found heading or structure violations, prioritize keyboard
   navigation items (SC 2.4.3, 2.4.7, 2.1.1)
-- If no form-related violations were found, deprioritize form testing
-  (SC 3.3.3, 3.3.4) with a note that automated checks passed
-- Always include timing items (SC 2.2.1, 2.2.2, 2.3.1) since these
-  cannot be automated at all
+- For forms, retain manual error recovery and financial/data-entry checks
+  (SC 3.3.3, 3.3.4) even when automated rules found no violations; absence of
+  findings does not establish that those interactions were tested
+- Include applicable timing/motion items (SC 2.2.1, 2.2.2, 2.3.1) for
+  separate review; this scanner does not establish those behaviors
 
 Each checklist item specifies: the WCAG criterion, what to test, how
 to test it, and which pages to focus on (pages where automated issues
@@ -445,18 +463,27 @@ cross-link to it rather than duplicating procedures.
 
 **Purpose:** Produce output based on the configured output mode.
 
-Run `scripts/report.js` to generate the markdown report and JSON data
-file from the Phase 2 scan output:
+Run `scripts/report.js` to generate Markdown and aggregate JSON from actual
+scan output. It does not perform another scan or manual evaluation.
 
+Replace: SCAN_JSON -> path to the actual scanner output
+Replace: REPORT_DIR -> writable directory for generated report files
+Replace: PROJECT_NAME -> name of the audited project
+Replace: RUNTIME_URL -> verified URL actually scanned
+Replace: EXPECTED_URL -> originally requested or configured URL
+Replace: DISCOVERY_JSON -> reviewed discovery plan used for this scan
+Customize
 ```bash
 node a11y-audit/scripts/report.js \
-  --input /tmp/a11y-scan.json \
-  --output-dir docs/accessibility/audits \
-  --project-name "Project Name" \
-  --runtime-url http://127.0.0.1:3000 \
-  --expected-url http://localhost:3000 \
-  --discover /tmp/a11y-discover.json
+  --input SCAN_JSON \
+  --output-dir REPORT_DIR \
+  --project-name "PROJECT_NAME" \
+  --runtime-url RUNTIME_URL \
+  --expected-url EXPECTED_URL \
+  --discover DISCOVERY_JSON
 ```
+Omit `--discover` and its value when no discovery plan was used; record that
+coverage inventory was not supplied rather than inventing it.
 
 Pass `--discover` when a discover.js scan plan was used. This adds a
 Sampling Strategy subsection to the report methodology documenting
@@ -503,40 +530,46 @@ settings from `.a11y-audit/PROJECT_CONTEXT.md`.
 
 ## Verification
 
-After completing an audit, verify these quality checks:
+### Machine-checkable evidence
 
-1. **axe results valid**: Compare violation count against a manual
-   axe DevTools browser extension run on the same page. Counts should
-   match within tolerance (axe versions may differ slightly).
+1. Record the actual axe/browser/runtime versions, selected targets and readiness
+   outcomes. Retain raw scanner JSON and operational errors. Check normalized
+   rule/path/selector identities against the reviewed baseline; equal counts
+   alone do not establish equal findings.
+2. Validate generated aggregate JSON against `references/output-schema.json`
+   using the target's approved schema validator. Check count units and findings
+   against raw scan evidence, including errors and incomplete review candidates.
+   JSON parsing alone is not schema or semantic validation.
+3. Confirm the chosen standard's matrix includes its expected criteria: 50 for
+   `wcag21-aa`, 55 for `wcag22-aa`, or 50 clause-mapped criteria for `en301549`.
+   Check `Fail`/`Needs review` precedence; a matrix is scoped evidence rather
+   than conformance acceptance.
+4. Check requested output files, report structure and selected/omitted scope.
+   For issue planning, exercise deduplication against fixtures or a dry-run
+   existing-key index. Native audit verification does not require live tickets.
+5. Verify context persistence only if it was requested or authorized. A URL
+   reconciliation must retain the expected and verified actual URL and evidence
+   that the intended application was reached.
 
-2. **Lighthouse score consistent**: Compare against a manual Chrome
-   DevTools Lighthouse run when Lighthouse was actually executed. Should
-   be within 5 points.
+### Optional cross-tool diagnostics
 
-3. **Standards matrix complete**: The configured evidence matrix contains
-   the expected criteria count: 50 for `wcag21-aa`, 55 for `wcag22-aa`,
-   or 50 clause-mapped criteria for `en301549`. No criterion is missing.
+An axe DevTools extension or separately executed Lighthouse run can help
+investigate discrepancies. Record engine versions, configuration, page state,
+URL and execution time before comparing. Different counts or scores require
+explanation; an arbitrary count tolerance or score delta is not a correctness
+oracle. These tools are not prerequisites for verifying a native-only audit.
 
-   Treat the matrix as evidence-oriented status reporting. Do not frame
-   it as proof of full conformance, because many WCAG criteria remain
-   manual even in a strong automated run.
+### Human acceptance
 
-4. **Report structure**: All required sections present. Tables render
-   correctly in a markdown viewer.
+Review findings, baseline changes and incomplete evidence with an accountable
+reviewer. Distinguish manual recommendations from tests actually performed.
+Keyboard, screen-reader and user testing need their own observed results;
+automated evidence cannot stand in for them. Keep live tracker writes outside
+verification unless the concrete provider action is explicitly authorized.
 
-5. **JSON validity** (`markdown+json` mode): JSON file parses without
-   error. Violation counts match the markdown report.
-
-6. **Issue deduplication** (`markdown+issues` mode): Run the skill
-   twice. The second run should create zero duplicate tickets.
-
-7. **Output mode persistence**: After first run, verify the output mode
-   is saved to `.a11y-audit/PROJECT_CONTEXT.md` and used automatically
-   on next run.
-
-8. **Runtime URL reconciliation**: If the app started on a different
-   local URL than expected, verify the report records the mismatch and
-   the context file reflects the actual working `base_url`.
+When evaluating agent adherence, use `evals/agent-adherence-scenarios.json`.
+That file defines scenarios and grading criteria; it does not record model runs.
+Historical execution evidence is typed in `evals/evidence-index.json`.
 
 ---
 

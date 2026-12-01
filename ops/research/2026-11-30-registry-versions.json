@@ -1,0 +1,63 @@
+{
+  "observed_date": "2026-11-30",
+  "packages": [
+    {
+      "package": "axe-core",
+      "source": "https://registry.npmjs.org/axe-core/latest",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "engines": {
+        "node": ">=4"
+      },
+      "status": "retrieved"
+    },
+    {
+      "package": "puppeteer",
+      "source": "https://registry.npmjs.org/puppeteer/latest",
+      "version": "25.19.0",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "status": "retrieved"
+    },
+    {
+      "package": "@axe-core/playwright",
+      "source": "https://registry.npmjs.org/@axe-core%2Fplaywright/latest",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "engines": {
+        "node": ">=22.12.0"
+      },
+      "status": "retrieved"
+    },
+    {
+      "package": "@playwright/test",
+      "source": "https://registry.npmjs.org/@playwright%2Ftest/latest",
+      "version": "1.65.1",
+      "license": "Apache-2.0",
+      "engines": {
+        "node": ">=20"
+      },
+      "status": "retrieved"
+    },
+    {
+      "package": "pa11y-ci",
+      "source": "https://registry.npmjs.org/pa11y-ci/latest",
+      "version": "5.0.0",
+      "license": "LGPL-3.0-only",
+      "engines": {
+        "node": "^22.13.0 || >=24"
+      },
+      "status": "retrieved"
+    },
+    {
+      "package": "accessibility-checker",
+      "source": "https://registry.npmjs.org/accessibility-checker/latest",
+      "version": "4.0.35",
+      "license": "Apache-2.0",
+      "engines": null,
+      "status": "retrieved"
+    }
+  ]
+}

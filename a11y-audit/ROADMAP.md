@@ -1,11 +1,11 @@
 ---
 skill_bundle: a11y-audit
 file_role: reference
-version: 13
-version_date: 2026-11-19
-previous_version: 12
+version: 14
+version_date: 2026-11-30
+previous_version: 13
 change_summary: >
-  Records bounded maintenance direction and the delivered security, compatibility and adoption tranche.
+  Records selected public archival and separates final completeness from private demand-gated work.
 ---
 
 # Accessibility Audit Roadmap
@@ -24,7 +24,7 @@ conformance or automatically remediate application code.
 ## Shipped foundation
 
 - Sitemap-first discovery with reviewed route grouping and conservative
-  full-coverage fallback.
+  full-discovered-set fallback when route grouping is unsafe.
 - Source-to-surface ownership maps with direct changed-page inclusion and a
   complete representative-plan fallback.
 - Reviewed accepted baselines with stable finding fingerprints and
@@ -67,37 +67,47 @@ retains legacy behavior. See `references/cli-contract.md`. GuideCheck and
 Portfolio CLI adoption remain separate consumer work, evaluated against their
 own evidence rather than inferred from A11y release acceptance.
 
-## Active maintenance direction
+## Current lifecycle direction
 
-Owner-confirmed direction on 2026-11-16: bounded active development,
-prioritizing security, compatibility, tested CI adoption and baseline clarity.
-Expansion is demand-gated. The feature priorities below are deferred until
-adopter demand justifies a bounded tranche; they are not implementation authority.
+Owner-selected direction on 2026-11-30: preserve source and releases publicly
+as a read-only archive and stop public maintenance. Public archival has not been
+executed. This is a lifecycle decision, not authority to change repository
+settings, publish notices, deploy the website or release new artifacts.
 
-The repo-owned [maintenance queue](../ops/maintenance-queue.md) records the
-delivered security and search repairs and remaining adoption checks. The
-[baseline demonstration plan](../ops/baseline-demonstration-plan.md) owns the
-three-state local example and its acceptance boundaries. Process one bounded
-correction or demonstrated adopter CI failure at a time. Keep all existing
-findings visible and require explicit human baseline acceptance; never
-regenerate a baseline merely to obtain a passing gate.
+The approved local completeness pass aligns report claims, skill verification,
+workflow examples and deterministic evidence before reviewing a concrete final
+archival package. See the [completeness review](../ops/completeness-review-2026-11-30.md),
+[workflow walkthrough](../WORKFLOW.md) and
+[public future assessment](../ops/public-project-future-2026-11-30.md).
+Keep existing debt visible and require explicit human baseline acceptance;
+never regenerate a baseline merely to obtain a passing gate.
 
-Commit/push/PR, merge/tag/release, deployment, settings changes, paid inference
-and production-data actions require their own authority. The accepted GitHub
-Pages nosniff limitation is not a hosting-migration instruction. Consumer
-upgrades require exact published-pin and baseline compatibility evidence;
-fixture consumer tests do not establish portfolio-wide adoption.
+Historical context: on 2026-11-16 the owner chose bounded active development for
+security, compatibility, tested CI adoption and baseline clarity. The November
+30 lifecycle choice replaces that public development direction. Older release
+and validation records retain their original dates and evidence limits.
 
-## Next priorities
+The [maintenance queue](../ops/maintenance-queue.md) records delivered work and
+remaining demand-gated proposals. Consumer upgrades still require exact
+published-pin and baseline compatibility evidence; fixtures do not establish
+production adoption or manual accessibility acceptance. A frozen release has
+no implied future security or browser-compatibility commitment.
 
-1. Authenticated deterministic journeys. Accept a Playwright storage state or
-   bounded journey file as scan input. Do not expand into an unconstrained
-   browser agent.
-2. SARIF output. Add a repository-native emitter for organizations using
-   GitHub code scanning while preserving the existing JSON contract as the
-   universal CI surface.
-3. First-class Playwright execution. Add it only where it improves
-   deterministic state coverage or reuses an existing project dependency.
+## Private continuation only when needed
+
+No public feature delivery is promised. If a named private consumer needs more:
+
+1. Reuse existing authored journeys before adding deterministic journey input.
+   The shipped storage-state slice does not execute journeys or independently
+   baseline named states.
+2. Add SARIF only for a consuming workflow with tested identity, permissions
+   and truthful source-location mapping. Preserve native JSON.
+3. Consider a Playwright companion only where it improves actual state coverage
+   or reuses existing tests; it is outside the currently bundled Puppeteer path.
+
+Keep paid evaluations, dependency/browser acquisition, production changes and
+public delivery within their separately authorized scope. The accepted Pages
+nosniff limitation is not a hosting-migration request.
 
 ## v3.2.0 authenticated input slice
 
@@ -105,7 +115,8 @@ The scanner, process adapter, and Action accept storage state plus per-target
 URL/readiness assertions. See [authenticated scan inputs](references/authenticated-scans.md).
 This completes the initial input slice with recorded validation;
 it does not complete authenticated deterministic journeys. Named journey
-checkpoints and state-aware baseline identity remain next. Guide 0.3.17 and its sidecar bind the changed scanner, which verifies its
+checkpoints and state-aware baseline identity remain demand-gated private
+proposals. Guide 0.3.17 and its sidecar bind the changed scanner, which verifies its
 local dependencies before loading them. See `../ops/v3.2.0-release-state.json`
 for publication and hosted verification evidence.
 
@@ -144,8 +155,8 @@ release reports remain unchanged.
   external issue.
 - Keep new regression fixes covered by `npm run validate` before updating
   bundle metadata.
-- Continue field validation of ownership-map ergonomics, targeted scan timing,
-  and conservative fallback evidence on large production sites.
+- If a named consumer triggers private continuation, validate ownership-map
+  ergonomics, targeted scan timing and fallback evidence against its real scope.
 - After the upstream resilience work ships, reassess whether consumers still
   need project-level `http-server` pins. Keep exact `axe-core` pins wherever
   baseline compatibility depends on the scanner version.

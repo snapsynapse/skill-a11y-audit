@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-01T02:02:43.821Z",
+  "axe_version": "4.12.1",
+  "fingerprint_model": "sha256(rule + normalized route + normalized axe target)",
+  "findings": [
+    {
+      "fingerprint": "08300d428f59ce0af287de5f67967a36e6b6a11ecec416b8bbc382de2c5c9394",
+      "rule": "image-alt",
+      "impact": "critical",
+      "route": "/demo",
+      "url": "http://127.0.0.1:57360/demo",
+      "target": "#existing-image"
+    }
+  ]
+}

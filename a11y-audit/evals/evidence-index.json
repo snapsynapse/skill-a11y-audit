@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "classified_date": "2026-11-30",
+  "source_file": "evals.json",
+  "purpose": "Type historical evaluation evidence without overwriting its original dates, results or limitations.",
+  "interpretation": [
+    "This is a classification of retained notes, not new execution evidence. recorded_date is the date in the original result, not a fresh verification date.",
+    "Null source_revision and empty runtime_record mean those facts were not established by the recorded notes; they are not defaults or claims of compatibility.",
+    "A scripted fixture or real-browser test exercises deterministic implementation behavior, not current agent instruction adherence.",
+    "A recorded hosted lane or verifier mentioned as a separate gate is not counted as hosted execution unless the notes identify an actual observed run.",
+    "Source notes containing older package, guide or release versions remain dated observations, not current recommendations.",
+    "Scenario definitions in agent-adherence-scenarios.json carry no pass claim. Record observed model runs separately with transcript and human grading.",
+    "Each tested_scope is the original first result note, retained as a dated description; consult the full result for qualifications and later notes."
+  ],
+  "entries": [
+    {
+      "eval_id": "eval-1",
+      "source": "evals.json#/0/results",
+      "evidence_kinds": [
+        "historical-agent-run"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Run in Codex against PAICE2",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-2",
+      "source": "evals.json#/1/results",
+      "evidence_kinds": [
+        "script-fixture",
+        "blocked-live-provider-attempt"
+      ],
+      "recorded_date": "2026-04-23",
+      "recorded_status": "partial",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Mitigated locally with fixture inputs under a11y-audit/evals/fixtures/eval-2",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption",
+        "Authenticated live tracker writes"
+      ]
+    },
+    {
+      "eval_id": "eval-3",
+      "source": "evals.json#/2/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-05-19",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated with deterministic fixture inputs under a11y-audit/evals/fixtures/eval-3",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-4",
+      "source": "evals.json#/3/results",
+      "evidence_kinds": [
+        "historical-agent-run",
+        "script-fixture"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated in Codex against PAICE2 using the bundled scripts/scan.js helper",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-5",
+      "source": "evals.json#/4/results",
+      "evidence_kinds": [
+        "historical-agent-run"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated in Codex against PAICE2 with wrong expected URL restored first",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-6",
+      "source": "evals.json#/5/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated via scripts/bootstrap-context.js in /tmp/a11y-audit-eval6",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-7",
+      "source": "evals.json#/6/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated against a temp workspace containing axe-core but no puppeteer",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-8",
+      "source": "evals.json#/7/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-03-03",
+      "recorded_status": "partial",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Non-destructive issue planning validated via scripts/plan-issues.js against PAICE2 helper output",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption",
+        "Authenticated live tracker writes"
+      ]
+    },
+    {
+      "eval_id": "eval-9",
+      "source": "evals.json#/8/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-04-23",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated locally with mocked HTTP responses after making discover.js importable without changing CLI behavior",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-10",
+      "source": "evals.json#/9/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-04-23",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated locally with mocked sitemap and page responses across repeated discover() runs",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-11",
+      "source": "evals.json#/10/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-04-23",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated locally with fixture inputs under a11y-audit/evals/fixtures/eval-11",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-12",
+      "source": "evals.json#/11/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-05-31",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated locally with mocked HTTP responses under a11y-audit/evals/fixtures/eval-12",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-13",
+      "source": "evals.json#/12/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-11",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Validated deterministically in evals/run-evals.js without browser or network dependencies",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-14",
+      "source": "evals.json#/13/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-11",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic distribution and artifact checks run inside npm run validate",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-15",
+      "source": "evals.json#/14/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-13",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic run in npm run validate against the eval-4 scan fixture",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-16",
+      "source": "evals.json#/15/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-21",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic Action-contract coverage runs in npm run validate",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-17",
+      "source": "evals.json#/16/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-21",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Schema and manifest checks run in npm run validate",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-18",
+      "source": "evals.json#/17/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-07-21",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic supply-chain assertions run in npm run validate",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-19",
+      "source": "evals.json#/18/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-08-04",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic coverage in npm run validate exercises targeted, global, unmatched, changed-map, unknown-group, invalid-map, real Git base/head, path-validation, and repeatability cases",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-20",
+      "source": "evals.json#/19/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-08-09",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic coverage validates 316 flat URLs, Action-consumer map execution, exact-over-wildcard precedence, full discovered-set fallback, nested and index routes, canonical ambiguity, unsafe direct-route rejection, global fallback, changed-map fallback, and repeatability",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-21",
+      "source": "evals.json#/20/results",
+      "evidence_kinds": [
+        "script-fixture"
+      ],
+      "recorded_date": "2026-08-31",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic coverage in npm run validate checks stage composition, CI SHA propagation, workspace confinement, conflicting-input rejection, and dry-run artifacts",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-22",
+      "source": "evals.json#/21/results",
+      "evidence_kinds": [
+        "real-browser",
+        "isolated-action-consumer",
+        "hosted-consumer"
+      ],
+      "recorded_date": "2026-09-05",
+      "recorded_status": "pass",
+      "source_revision": "769292060276f65e8ba3cf10400f46d1a8e4ebdc",
+      "runtime_record": [
+        "Node 22.12.0; Puppeteer 25.10.0 local browser; hosted Node 22.12.0/22/24/26"
+      ],
+      "tested_scope": "Node 22.12.0 local browser scan and accepted-baseline rescan passed with Puppeteer 25.10.0.",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-23",
+      "source": "evals.json#/22/results",
+      "evidence_kinds": [
+        "script-fixture",
+        "real-browser"
+      ],
+      "recorded_date": "2026-09-07",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [],
+      "tested_scope": "Deterministic coverage validates pass, fail, inconclusive, best-practice-only, mixed-tag, unknown-tag, matrix precedence, adapter, Action, current schema, and frozen published-v1 schema behavior.",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    },
+    {
+      "eval_id": "eval-24",
+      "source": "evals.json#/23/results",
+      "evidence_kinds": [
+        "script-fixture",
+        "real-browser",
+        "isolated-action-consumer",
+        "independent-review"
+      ],
+      "recorded_date": "2026-10-26",
+      "recorded_status": "pass",
+      "source_revision": null,
+      "runtime_record": [
+        "Node 22.12.0 and Node 26.12.1 for recorded sandbox browser checks"
+      ],
+      "tested_scope": "32 deterministic checks and 17 CLI contract checks pass; eight security regression groups exercise actual sandbox-enabled Chromium on Node 22.12.0 and Node 26.12.1.",
+      "classification_note": "Types are inferred from the existing result notes, not independently replayed or recovered transcripts.",
+      "not_established": [
+        "Current source/runtime acceptance",
+        "Current model adherence",
+        "Manual assistive-technology acceptance",
+        "Production/customer adoption"
+      ]
+    }
+  ]
+}

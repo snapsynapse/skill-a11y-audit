@@ -1,14 +1,14 @@
 bundle: a11y-audit
-bundle_version: 63
-bundle_date: 2026-11-19
+bundle_version: 67
+bundle_date: 2026-11-30
 description: >
   Skill for running accessibility audits on web projects. Combines automated
   scanning (axe-core via Puppeteer) with configurable standards evidence,
   template-aware discovery, manual check guidance, accepted accessibility
   baselines, and configurable output:
-  markdown report only, markdown plus JSON for CI, or markdown plus issue
-  tracker tickets (GitHub, GitLab, Linear, Jira), plus a vendor-neutral JSON
-  process adapter. Generic for any web project; project-specific standards and
+  markdown report only, markdown plus JSON for CI, or markdown plus dry-run
+  issue plans. Live tracker writes are a separately approved agent workflow.
+  Includes a vendor-neutral JSON process adapter. Project-specific standards and
   output preferences configured via a workspace-local
   .a11y-audit/PROJECT_CONTEXT.md file.
 
@@ -192,8 +192,8 @@ dependencies:
 files:
   - path: SKILL.md
     role: skill
-    version: 30
-    hash: sha256:5e59e6c7cf30352d19a57a74b1b446c1f40d7a6053bf78309b2e4805c7910a5c
+    version: 32
+    hash: sha256:59da475ec5da24f83b25171ca4d30c729d01a25c1391caf31b4cd18438f3ed70
     note: Documents the additive major-findings acceptance mode
 
   - path: evals/evals.json
@@ -204,14 +204,14 @@ files:
 
   - path: ROADMAP.md
     role: reference
-    version: 13
-    hash: sha256:0d38e904e2018b66c66c03c9c8c9230f096034983688b1ee80b4144af745c42d
+    version: 14
+    hash: sha256:f0bab7e9600823b6e9b9fab6a9a39d3d4a46c64f10bca9f962aa0e2fbc5243e2
     note: Records dependency security maintenance after v3.2.0 publication
 
   - path: CHANGELOG.md
     role: reference
-    version: 63
-    hash: sha256:607f8008efedb933868f3615d4f82c90ac71287e7894c8f3876f2512bc3aac43
+    version: 67
+    hash: sha256:f807e5a0eab296bb604f52f1ec5a808d8e74fc4ce9801a7721ef918726901d1d
     note: Records the six security remediations and v3.3.0 review preparation.
 
   - path: evals/run-discover-fixture.js
@@ -222,8 +222,8 @@ files:
 
   - path: evals/run-evals.js
     role: evals
-    version: 38
-    hash: sha256:ae5fc3d1b67eccb819771bf470eb23b6e416b74bcf0deecfe47b96d56f36ae32
+    version: 41
+    hash: sha256:21963c9e2c44df2dd7c2a0f16ecdd3e217d67d3cf9ec58147aac62662c67396e
     note: Validates candidate security behavior, helper integrity and draft guide synchronization.
 
   - path: evals/run-browser-eval.js
@@ -408,8 +408,8 @@ files:
 
   - path: references/output-contract.md
     role: reference
-    version: 4
-    hash: sha256:31c374ce9a6032aa033d50e3f227003bfd1c282cffe213155ce54bc96c0e1251
+    version: 5
+    hash: sha256:9b716fc5aadae63c02b4ff4cb11cf7f02f1cacfb166f815df5efb1920754cb7b
     note: Adds acceptance and incomplete-review evidence
 
   - path: references/issue-trackers.md
@@ -420,8 +420,8 @@ files:
 
   - path: references/output-schema.json
     role: reference
-    version: 3
-    hash: sha256:4d4c1067844dbb9aeb81092a24afacdca90462b3662887be58fce1e270f66218
+    version: 4
+    hash: sha256:70db4c0fe43018eb2de3527f01b4d9df5d04e4936353fa3b6551e6a352df5251
     note: Adds optional audit evidence and acceptance objects
 
   - path: scripts/scan.js
@@ -450,8 +450,8 @@ files:
 
   - path: scripts/report.js
     role: script
-    version: 9
-    hash: sha256:a12f61ece2fcec98f4ac9fc589aba74c8c0bc1e1ccb4d527259207c083f56aee
+    version: 10
+    hash: sha256:20879ddd23ec2dda654bb65a13530b15373a6bcc5b5ec5f3bdaf578ea501102f
     note: Reports major-gate acceptance and incomplete-review evidence
 
   - path: scripts/discover.js
@@ -504,8 +504,8 @@ files:
 
   - path: assets/ci/github-actions/accessibility-audit.yml
     role: asset
-    version: 15
-    hash: sha256:33a10e6a4c6a7730f5bb77017f367eed340dab710a202148ef50030ca2e7e09b
+    version: 16
+    hash: sha256:f4a1b42774c07534eaea1e38f456b0714b366b1d144ee646e24f882ef642bc17
     note: Pins the prepared v3.3.0 Action candidate.
 
   - path: assets/ci/github-actions/surface-map.example.json
@@ -660,8 +660,8 @@ files:
 
   - path: references/authenticated-scans.md
     role: reference
-    version: 6
-    hash: sha256:133efaff6021f3f9dd06b4c963d630e69afb62ce5437ea6895aeb86226b6ebbb
+    version: 7
+    hash: sha256:9b278f78310a32014aa2f935fa997c2c00eff5693083eda110fa550358803cee
     note: Distinguishes candidate network defaults from authenticated input guarantees.
 
   - path: evals/fixtures/eval-24/network-cases.json
@@ -735,3 +735,15 @@ files:
     version: 3
     hash: sha256:f9313c2e3cb93b2e1b47f41a60b5db7b768d3e7172c119156718933278a875c1
     note: Added by bundle manifest helper
+
+  - path: evals/agent-adherence-scenarios.json
+    role: evals
+    version: 1
+    hash: sha256:7168569afe2ce0b3e14718b7f8de45847fc4beb68f7e9918362f1c0b2f9adf9b
+    note: Unexecuted model-neutral agent adherence scenarios and grading boundaries.
+
+  - path: evals/evidence-index.json
+    role: evals
+    version: 1
+    hash: sha256:97b2b73cc19927ab3366681ab5442f76602e4eda16e259268370f343286b2ca9
+    note: Typed retained eval observations without current runtime or model acceptance claims.

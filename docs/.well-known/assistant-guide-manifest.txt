@@ -1,6 +1,6 @@
 guide-path: /.well-known/assistant-guide.txt
-guide-version: 0.3.19
-guide-sha256: 2c3b2eeb6c574cc18f32e7ee0582b6b8463ee618c9d28884a97ba5962f1effeb
+guide-version: 0.3.20
+guide-sha256: 25aaed65cd29fa42da18fb16b9b0a347c6c155d883c637d30d3af6b6b989fa8e
 guide-bytes: 8068
 profile: human-verifiable-assistant-guide
 profile-version: 0.7.0
@@ -8,4 +8,4 @@ canonical-url: https://skilla11y.dev/.well-known/assistant-guide.txt
 repository-url: https://github.com/snapsynapse/skill-a11y-audit
 release-status: published
 changelog-url: https://github.com/snapsynapse/skill-a11y-audit/blob/main/a11y-audit/CHANGELOG.md
-immutable-release-url: https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.0
+immutable-release-url: https://github.com/snapsynapse/skill-a11y-audit/releases/tag/v3.4.1

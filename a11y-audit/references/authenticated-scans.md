@@ -1,17 +1,17 @@
 ---
 skill_bundle: a11y-audit
 file_role: reference
-version: 6
-version_date: 2026-11-18
-previous_version: 5
+version: 7
+version_date: 2026-11-30
+previous_version: 6
 change_summary: >
-  Aligns guide identity and release wording with the v3.4.0 candidate.
+  Aligns current guide acquisition and reference wording with v3.4.1.
 ---
 
 # Authenticated scan inputs
 
-This local implementation accepts Playwright-format storage state in the
-existing Puppeteer scanner. It does not log in, execute journeys, or certify
+The Puppeteer scanner accepts Playwright-format storage state. It does not
+log in, execute journeys, or certify
 that an account has the correct privileges. Obtain fresh state outside the
 scanner, using a dedicated test account, and keep it outside version control.
 
@@ -85,8 +85,8 @@ blocked cross-origin requests, and terminal adapter success/failure.
 `npm run validate` includes input-validation and artifact-alias regressions.
 
 Bounded journeys, state-specific baseline identity, and native Playwright
-execution remain separate roadmap work. Guide 0.3.19 pins v3.4.0 candidate
-release bytes; hosted identity requires separate verification after publication.
+execution remain separate roadmap work. Guide 0.3.20 pins v3.4.1 release
+bytes; hosted identity requires separate verification after publication.
 The scanner verifies its local executable dependencies before loading them.
 Guide actions remain public-only; authenticated scans need separate user
 authorization. Future guide changes require a separately authorized release.
